@@ -37,6 +37,7 @@ iframe{width:100%;border:0;border-radius:10px;background:#111}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#7c5cff;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:9}
 </style></head><body>
 <header><h1>🎵 Suno Music Library</h1><button id="shareLib" class="p">Share Library</button></header>
+<nav style="max-width:900px;margin:8px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn p" style="flex:1;min-width:140px;font-weight:700" href="/english/">English Dashboard</a><a class="btn p" style="flex:1;min-width:140px;font-weight:700" href="/spanish/">Spanish Dashboard</a><a class="btn p" style="flex:1;min-width:140px;font-weight:700" href="/portuguese/">Portuguese Dashboard</a></nav>
 <div id="status"></div>
 <div id="bar"><div class="in"><div id="title">Loading…</div><div id="meta"></div>
 <iframe id="player" allow="autoplay" style="height:76px"></iframe>
@@ -58,6 +59,11 @@ DATA.forEach(function(g){var o={id:g[0],name:g[1],tr:[]};g[2].forEach(function(t
 (function(){var x={id:'suno-6599ba81',key:'suno-6599ba81',file:'Prepare-se para se Surpreender (Portuguese Hero \u2014 V6 Cover)',fmt:'Suno Stream',mb:0,dl:'',lang:'Portuguese',embed:'https://suno.com/embed/6599ba81-1f68-424a-8976-c779c64d8b3a',g:PT_GROUP};PT_GROUP.tr.push(x);T.push(x);G.push(PT_GROUP)})();
 (function(){var a={id:'suno-e8bb7760',key:'suno-e8bb7760',file:'Prepárate para Sorprenderte (Spanish Hero) \u2014 Take 1 (1:49)',fmt:'Suno Stream',mb:0,dl:'',lang:'Spanish',embed:'https://suno.com/embed/e8bb7760-ae77-4fce-9784-f50b1b448248',g:ES_GROUP};ES_GROUP.tr.push(a);T.push(a);var b={id:'suno-8ba9d6b4',key:'suno-8ba9d6b4',file:'Prepárate para Sorprenderte (Spanish Hero \u2014 Alt Take) \u2014 Take 2 (1:37)',fmt:'Suno Stream',mb:0,dl:'',lang:'Spanish',embed:'https://suno.com/embed/8ba9d6b4-50de-4d69-9ac3-94c67673fd9a',g:ES_GROUP};ES_GROUP.tr.push(b);T.push(b);G.push(ES_GROUP)})();
 (function(){var a={id:'suno-1252d2bd',key:'suno-1252d2bd',file:'Prépare-toi à Être Surpris (French Hero) \u2014 Take 1 (1:42)',fmt:'Suno Stream',mb:0,dl:'',lang:'French',embed:'https://suno.com/embed/1252d2bd-a199-4024-840e-4e5c228c319b',g:FR_GROUP};FR_GROUP.tr.push(a);T.push(a);var b={id:'suno-ce57bbd9',key:'suno-ce57bbd9',file:'Prépare-toi à Être Surpris (French Hero \u2014 Alt Take) \u2014 Take 2 (1:51)',fmt:'Suno Stream',mb:0,dl:'',lang:'French',embed:'https://suno.com/embed/ce57bbd9-fa9a-452a-b775-f36ba326dd4a',g:FR_GROUP};FR_GROUP.tr.push(b);T.push(b);G.push(FR_GROUP)})();
+(function(){function mk(g,lang,items){items.forEach(function(it){var x={id:'suno-'+it[0].slice(0,8),key:'suno-'+it[0].slice(0,8),file:it[1],fmt:'Suno Stream',mb:0,dl:'',lang:lang,embed:'https://suno.com/embed/'+it[0],g:g};g.tr.push(x);T.push(x)});G.push(g)}
+mk({id:'',name:'Hecho para Generaciones (Spanish)',tr:[]},'Spanish',[['7cef2b50-463c-49d4-84a9-edefa7726470','Hecho para Generaciones \u2014 Take 1 (6:51)'],['cf7eafc1-5f12-4390-bd4f-57a1e1dbbc71','Hecho para Generaciones \u2014 Take 2 (6:55)']]);
+mk({id:'',name:'Feito para Gera\u00e7\u00f5es (Portuguese)',tr:[]},'Portuguese',[['16aeba72-04d5-454c-938c-fd38a0e57e2d','Feito para Gera\u00e7\u00f5es \u2014 Take 1 (4:01)'],['6343af08-f2ea-46e8-90da-a26780f0a2a1','Feito para Gera\u00e7\u00f5es \u2014 Alt (1:49)']]);
+mk({id:'',name:'Ainda Tenho Meus P\u00e9s (Portuguese)',tr:[]},'Portuguese',[['ee891c56-4aa6-43c9-bcb7-b66193d9e014','Ainda Tenho Meus P\u00e9s \u2014 Take 1 (5:42)'],['a1f80ec0-e4b4-47c6-b285-94534ae1f8da','Ainda Tenho Meus P\u00e9s \u2014 Alt (5:24)']]);
+})();
 T.forEach(function(t){if(!t.embed)t.key=t.id});
 var LG=['All','English','Spanish','Portuguese','French'],FM=['All','Cleaned MP3','Cleaned WAV','Cleaned Studio Mix','Suno Stream'];
 var lang='All',fmt='All',byCount=true,cur=null,q='',paused=false;
