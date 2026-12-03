@@ -43,7 +43,7 @@ document.getElementById('title').textContent=t.file;document.getElementById('met
 document.getElementById('open').href='https://drive.google.com/file/d/'+t.id+'/view';render()}
 function vis(){var s=q.toLowerCase();return T.filter(function(t){return (fmt=='All'||t.fmt==fmt)&&(!s||t.file.toLowerCase().indexOf(s)>=0||t.g.name.toLowerCase().indexOf(s)>=0)})}
 function step(d){var v=vis();if(!v.length)return;var i=v.indexOf(cur);i=i<0?0:(i+d+v.length)%v.length;play(v[i])}
-function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&','<':'<','>':'>','"':'"'}[c]})}
+function esc(s){var A=String.fromCharCode(38);return s.split(A).join(A+'amp;').split('<').join(A+'lt;').split('>').join(A+'gt;').split('"').join(A+'quot;')}
 function render(){
 document.getElementById('pills').innerHTML=FM.map(function(f){return '<span class="pill'+(f==fmt?' on':'')+'" data-f="'+f+'">'+f+' ('+cnt(f)+')</span>'}).join('');
 document.getElementById('sort').textContent='Sort: '+(byCount?'most takes':'A–Z');
