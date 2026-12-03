@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="__HTMLLANG__"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__ · XclesiastecK</title>
+<meta name="theme-color" content="#07070b">
+<meta property="og:title" content="__ALBUM__ · __ARTIST__"><meta property="og:type" content="music.playlist"><meta property="og:url" content="https://tmcompanyllc.github.io/__SLUG__/">
+<link rel="icon" href="/assets/art/__SLUG__.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/vendor/waveform-player.css">
+<link rel="stylesheet" href="/assets/xc-player.css">
+<style>:root{--acc:__ACC__;--acc2:__ACC2__}</style>
+</head><body>
+<div class="wrap">
+__NAV__
+<div class="lonly" style="margin-bottom:12px"><a class="btn" href="./">← Open full dashboard</a></div>
+<section class="hero" aria-label="Now playing">
+ <div class="art" id="artbox"><img id="nart" src="/assets/art/__SLUG__.svg" alt="Album art"><div class="spin">Loading audio…</div></div>
+ <div class="np">
+  <div class="eyebrow">__EDITION__ · <span id="h1">__ALBUM__</span></div>
+  <h1 id="ntitle">Pick a song</h1>
+  <div id="nartist">__ARTIST__</div><div id="nsub"></div>
+  <div id="wave"></div>
+  <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
+  <div class="transport">
+   <button class="ic" id="shuf" aria-label="Shuffle" title="Shuffle"></button>
+   <button class="ic" id="prev" aria-label="Previous"></button>
+   <button class="ic big" id="pp" aria-label="Play"></button>
+   <button class="ic" id="next" aria-label="Next"></button>
+   <button class="ic" id="rep" aria-label="Repeat" title="Repeat"><small id="repb" style="font-size:10px;font-weight:800"></small></button>
+  </div>
+  <div class="subrow">
+   <div class="vol pill" style="padding:2px 12px 2px 2px"><button class="ic" id="mute" aria-label="Mute" style="width:44px;height:44px"></button><input type="range" id="vol" min="0" max="1" step="0.01" aria-label="Volume"></div>
+   <button id="shs" class="pill" aria-label="Share this song">Share song</button>
+  </div>
+ </div>
+</section>
+<div class="grid">
+ <section class="panel" aria-label="Lyrics"><h2><span>Lyrics</span><button id="lyt" style="min-height:34px;padding:4px 12px;font-size:13px">Full lyrics</button></h2>
+  <div id="lyrics"><div class="none">Pick a song to see its lyrics.</div></div>
+  <div class="note">Lines highlight automatically as the song plays (auto-timed). Tap a line to jump there.</div>
+ </section>
+ <aside class="panel ctl" aria-label="Queue">
+  <h2><span>Queue</span><span class="stat" id="stat"></span></h2>
+  <div class="editui full">
+   <div class="r"><input type="text" id="plname" placeholder="Playlist name" aria-label="Playlist name"><button class="p" id="share">Share Playlist</button></div>
+   <div class="r"><button id="editBtn">✏️ Edit Mode: OFF</button><button id="selAll">Select All Playable</button><button id="clr">Clear</button></div>
+   <div class="r editonly"><button id="exp">Export JSON</button><button id="imp">Import JSON</button><button class="d" id="reset">Reset</button><input type="file" id="impf" accept="application/json,.json" style="display:none"></div>
+   <div class="r"><input type="search" id="q" placeholder="Search songs…" aria-label="Search"></div>
+  </div>
+  <div id="list"></div>
+ </aside>
+</div>
+<p class="note" style="text-align:center;margin-top:24px">__SUB__ · Space = play/pause · ←/→ = seek</p>
+</div>
+<div id="mbar"><div id="mprog"></div><div class="in"><img id="mart" src="/assets/art/__SLUG__.svg" alt=""><div class="t"><b id="mt">—</b><small>__ARTIST__</small></div>
+ <button class="ic" id="mprev" aria-label="Previous"></button><button class="ic big" id="mpp" aria-label="Play or pause"></button><button class="ic" id="mnext" aria-label="Next"></button></div></div>
+<div id="drawer"><div class="box"><b id="dt"></b><textarea id="dta"></textarea><div class="r" style="display:flex;gap:8px"><button id="dcopy" style="flex:1">Copy</button><button class="p" id="dsave" style="flex:1">Save</button><button id="dclose" style="flex:1">Close</button></div></div></div>
+<div id="toast"></div>
+<script>window.XC_CFG=__CFG__;</script>
+<script>document.documentElement.setAttribute('data-waveform-autoinit','false');</script>
+<script src="/assets/vendor/waveform-player.min.js"></script>
+<script src="/assets/xc-player.js"></script>
+</body></html>
