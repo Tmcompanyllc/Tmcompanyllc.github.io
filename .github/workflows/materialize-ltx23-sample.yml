@@ -1,0 +1,33 @@
+name: Materialize LTX sample MP4
+on:
+  push:
+    paths:
+      - 'videos/ltx23-sample-8s.mp4.b64'
+      - '.github/workflows/materialize-ltx23-sample.yml'
+  workflow_dispatch:
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode MP4 and remove temporary files
+        run: |
+          set -euo pipefail
+          if [ ! -f videos/ltx23-sample-8s.mp4.b64 ]; then
+            echo "No b64 input; nothing to do"
+            exit 0
+          fi
+          base64 -d videos/ltx23-sample-8s.mp4.b64 > videos/ltx23-sample-8s.mp4
+          test -s videos/ltx23-sample-8s.mp4
+          rm -f videos/ltx23-sample-8s.mp4.b64
+          rm -f .github/workflows/materialize-ltx23-sample.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "Tmcompanyllc"
+          git config user.email "Tmcompanyllc@gmail.com"
+          git add -A
+          git status
+          git commit -m "Add LTX-2.3 8-second sample MP4 (web-optimized faststart)"
+          git push
