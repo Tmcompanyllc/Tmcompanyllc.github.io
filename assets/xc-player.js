@@ -1,4 +1,4 @@
-/* XclesiastecK self-hosted player — WaveformPlayer (MIT, vendored) + custom transport */
+/* Xclesiasteck self-hosted player — WaveformPlayer (MIT, vendored) + custom transport */
 (function(){
 var CFG=window.XC_CFG;
 var SLUG=CFG.slug,SK='xc_dash_'+SLUG+'_v1',BASE=location.origin+'/'+SLUG+'/';
