@@ -1,0 +1,25 @@
+name: Materialize en04 video
+on:
+  push:
+    paths:
+      - 'videos/en04-musicvideo.mp4.b64.*'
+      - '.github/workflows/materialize-en04.yml'
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts, decode, clean up
+        run: |
+          set -euo pipefail
+          ls videos/en04-musicvideo.mp4.b64.* >/dev/null
+          if [ "$(ls videos/en04-musicvideo.mp4.b64.* | wc -l)" -lt 10 ]; then echo "waiting for more parts"; exit 0; fi
+          cat videos/en04-musicvideo.mp4.b64.* | base64 -d > videos/en04-musicvideo.mp4
+          test -s videos/en04-musicvideo.mp4
+          rm -f videos/en04-musicvideo.mp4.b64.*
+          rm -f .github/workflows/materialize-en04.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "Tmcompanyllc"; git config user.email "Tmcompanyllc@gmail.com"
+          git add -A; git commit -m "Add en04 music video (web-optimized faststart MP4)"; git push
