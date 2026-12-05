@@ -1,0 +1,40 @@
+/* BookHub demo core: helpers, nav/footer, modal, toast, cover art. ALL DATA IN THIS SITE IS DEMO. */
+(function(W){
+W.$=(s,r=document)=>r.querySelector(s);W.$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+W.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+W.store={get(k,d){try{const v=localStorage.getItem('bookhub.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bookhub.'+k,JSON.stringify(v))}catch(e){}}};
+W.money=(n,c)=>{c=c||'USD';try{return new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:n%1?2:0}).format(n)}catch(e){return '$'+n}};
+W.rng=seed=>{let s=7;for(const ch of String(seed))s=(s*31+ch.charCodeAt(0))>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+W.pick=(r,a)=>a[Math.floor(r()*a.length)];
+W.median=a=>{a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):0};
+W.uid=()=>Math.random().toString(36).slice(2,9);
+W.qs=k=>new URLSearchParams(location.search).get(k);
+W.toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+W.openModal=html=>{let d=$('#bhModal');if(!d){d=document.createElement('dialog');d.id='bhModal';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})}d.innerHTML='<div class="in">'+html+'</div>';d.showModal?d.showModal():d.setAttribute('open','');return d};
+W.closeModal=()=>{const d=$('#bhModal');if(d&&d.open)d.close()};
+W.copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}};
+W.stars=(v,max)=>{max=max||5;const f=Math.round(v*2)/2;let s='';for(let i=1;i<=max;i++)s+=i<=f?'★':(i-.5===f?'<span style="opacity:.55">★</span>':'☆');return '<span class="stars" title="'+(+v).toFixed(1)+' / 5">'+s+'</span>'};
+W.fmtDate=(d,o)=>new Date(d).toLocaleDateString('en-US',o||{month:'short',day:'numeric',year:'numeric'});
+W.haversine=(a,b,c,d)=>{const R=3958.8,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+W.spark=(arr,w,h,col)=>{w=w||90;h=h||26;const mn=Math.min(...arr),mx=Math.max(...arr),sp=(mx-mn)||1;const p=arr.map((v,i)=>(i/(arr.length-1)*(w-2)+1).toFixed(1)+','+(h-2-(v-mn)/sp*(h-4)).toFixed(1)).join(' ');return '<svg class="spark" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline fill="none" stroke="'+(col||'#0f9d94')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="'+p+'"/></svg>'};
+const PAL=[['#0f9d94','#f3b53f'],['#f3b53f','#e98a2d'],['#ff8a5b','#f3b53f'],['#2a7de1','#7fd6ff'],['#0a7c75','#9be3d6'],['#b55ad1','#ffb7d5'],['#3aa655','#e9f58b'],['#e35d6a','#ffc6a3']];
+W.PAL=PAL;
+W.coverEl=(title,sub,seed,cls)=>{const r=rng(seed||title);const p=PAL[Math.floor(r()*PAL.length)];const sh=Math.floor(r()*3);const deco=sh==0?'<i class="cv-sun"></i>':sh==1?'<i class="cv-bar"></i>':'<i class="cv-arc"></i>';return '<div class="cv '+(cls||'')+'" style="--a:'+p[0]+';--b:'+p[1]+'">'+deco+'<b>'+esc(title)+'</b><small>'+esc(sub||'')+'</small></div>'};
+W.initials=n=>String(n).split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+W.avatar=(name,color,sz)=>'<span class="av" style="background:'+(color||'#0f9d94')+(sz?';width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.38)+'px':'')+'">'+esc(initials(name))+'</span>';
+W.authorChip=id=>{const a=(W.DATA&&DATA.authors||[]).find(x=>x.id===id);if(!a)return '';return '<a class="achip" href="author.html?id='+esc(a.id)+'" title="Author profile (demo)">'+avatar(a.name,a.color,22)+esc(a.name)+'</a>'};
+const PAGES=[['index.html','Home'],['pool.html','Pool'],['smart.html','Smart Publishing'],['covers.html','Cover Studio'],['print.html','Print Exchange'],['multimedia.html','Multimedia'],['bestsellers.html','Bestsellers'],['interviews.html','Interviews'],['events.html','Events'],['libraries.html','Libraries'],['rare.html','Rare Books'],['author.html','Authors']];
+W.mountChrome=()=>{
+ const cur=(location.pathname.split('/').pop()||'index.html');
+ const relmap={'book.html':'bestsellers.html','partner.html':'pool.html','printer.html':'print.html','library.html':'libraries.html','rare-item.html':'rare.html','dealer.html':'rare.html'};
+ const act=relmap[cur]||cur;
+ const b=document.createElement('div');b.className='banner';b.innerHTML='<b>DEMO</b> · XclesiastecK BookHub front-end preview. All people, companies, books, prices and numbers are fictional sample data. No real payments, accounts or uploads.';
+ const h=document.createElement('header');h.className='nav';
+ h.innerHTML='<div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="30">XclesiastecK <small>BookHub · demo</small></a><nav class="links" aria-label="Main">'+PAGES.map(p=>'<a href="'+p[0]+'"'+(p[0]===act?' class="on" aria-current="page"':'')+'>'+p[1]+'</a>').join('')+'</nav></div>';
+ document.body.prepend(h);document.body.prepend(b);
+ const f=document.createElement('footer');
+ f.innerHTML='<div class="wrap"><div><b>XclesiastecK BookHub</b> <span class="demo">DEMO</span><br>An AI book &amp; magazine publishing hub — front-end skeleton. Demo data only.</div><div>Part of the <a href="https://tmcompanyllc.github.io/">XclesiastecK site</a><br><span class="tiny">Streams from original source only — no re-hosted copies. No payments, passwords or credentials are collected here.</span></div></div>';
+ document.body.appendChild(f);
+};
+if(document.body){mountChrome()}else document.addEventListener('DOMContentLoaded',mountChrome);
+})(window);
