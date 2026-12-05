@@ -7,7 +7,8 @@
       "lang": "EN",
       "style": "original",
       "driveId": "1A_KZ9WjDYGxc74WJGOA1gUsYNr4OjYdK",
-      "page": "/videos/en15-musicvideo.html"
+      "page": "/videos/en15-musicvideo.html",
+      "src": "en15-musicvideo.mp4"
     },
     {
       "id": "en04",
@@ -16,7 +17,8 @@
       "lang": "EN",
       "style": "original",
       "driveId": "1u8OKM0d2uCTqZScDE_RXd2kCkI1jB-Qc",
-      "page": "/videos/en04-musicvideo.html"
+      "page": "/videos/en04-musicvideo.html",
+      "src": "en04-musicvideo.mp4"
     },
     {
       "id": "en03",
@@ -62,7 +64,7 @@
     },
     {
       "id": "es26",
-      "title": "El Señor Nunca Te Da Lo Que Quieres, Te Da Lo Que Necesitas",
+      "title": "El Se\u00f1or Nunca Te Da Lo Que Quieres, Te Da Lo Que Necesitas",
       "length": "3:40",
       "lang": "ES",
       "style": "bright",
@@ -70,7 +72,7 @@
     },
     {
       "id": "pt02",
-      "title": "Feito para Gerações",
+      "title": "Feito para Gera\u00e7\u00f5es",
       "length": "4:03",
       "lang": "PT",
       "style": "bright",
