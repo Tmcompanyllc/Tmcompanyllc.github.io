@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Hub · Xclesiasteck</title>
+<meta name="theme-color" content="#f6f1e4">
+<meta name="description" content="Watch every Xclesiasteck music video by Cesar Pinedo — English, Español and Português — in one bright Video Hub.">
+<meta property="og:title" content="Video Hub · Xclesiasteck">
+<meta property="og:description" content="Every music video in one player. English, Español and Português.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tmcompanyllc.github.io/videos/">
+<link rel="icon" href="/assets/art/english.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e4;
+  --bg-2:#fffdf6;
+  --surface:#ffffff;
+  --ink:#16201c;
+  --muted:#5d6a64;
+  --line:#e5dece;
+  --gold:#c8961e;
+  --gold-d:#9a7010;
+  --gold-s:#f6e6b6;
+  --teal:#0c7c72;
+  --teal-d:#08605a;
+  --teal-s:#d4f0eb;
+  --coral:#b94a4a;
+  --shadow:0 20px 48px -28px rgba(22,32,28,.4);
+  --shadow-lg:0 28px 64px -24px rgba(22,32,28,.38);
+  --rad:20px;
+  --font:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --display:"Fraunces","Iowan Old Style",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:
+  radial-gradient(900px 420px at 8% -10%,rgba(200,150,30,.18),transparent 60%),
+  radial-gradient(800px 480px at 100% 0%,rgba(12,124,114,.12),transparent 55%),
+  var(--bg)}
+a{color:var(--teal-d)}
+button,input,select{font:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 72px}
+/* top bar */
+.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(246,241,228,.88);
+  backdrop-filter:blur(16px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 18px 12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:8px}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--teal));box-shadow:0 8px 18px -10px var(--teal);flex:none}
+.brand b{display:block;font-family:var(--display);font-size:1.15rem;line-height:1.1;font-weight:700}
+.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.search{flex:1;min-width:min(100%,220px);position:relative}
+.search input{
+  width:100%;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:11px 16px 11px 42px;min-height:44px;color:var(--ink);
+  outline:none;box-shadow:0 1px 0 rgba(255,255,255,.8)
+}
+.search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-s)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button,.icon-btn,select.sort,a.chip{
+  border:0;background:transparent;color:var(--ink);border-radius:999px;padding:8px 12px;
+  min-height:38px;cursor:pointer;font-weight:600;font-size:.88rem;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px
+}
+.seg button[aria-pressed="true"],.seg button.on{
+  background:var(--ink);color:#fff
+}
+.seg button:hover:not([aria-pressed="true"]){background:rgba(22,32,28,.06)}
+select.sort{background:var(--surface);border:1px solid var(--line);padding:8px 32px 8px 12px;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%235d6a64' d='M1 1l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:right 12px center}
+.nav-mini{display:flex;gap:6px;flex-wrap:wrap}
+.nav-mini a{color:var(--muted);font-size:.8rem;font-weight:700;text-decoration:none;padding:6px 8px;border-radius:8px}
+.nav-mini a:hover{color:var(--ink);background:rgba(22,32,28,.05)}
+.nav-mini a.here{color:var(--teal-d)}
+/* stats */
+.stats{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.stat b{color:var(--ink);font-weight:700}
+/* hero */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:20px;
+  align-items:start;margin:10px 0 28px
+}
+.stage{background:#111;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);position:relative}
+.frame{position:relative;width:100%;aspect-ratio:1280/704;background:#0b0b0b}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:1;transition:opacity .35s ease}
+.frame.swap iframe{opacity:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;justify-content:space-between;padding:14px 4px 0}
+.hero-meta h1{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.15;margin:0 0 4px;font-weight:700}
+.hero-sub{color:var(--muted);margin:0;font-size:.95rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:9px 14px;min-height:42px;font-weight:700;font-size:.9rem;
+  text-decoration:none;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.7)
+}
+.btn:hover{border-color:#d0c7b0;transform:translateY(-1px)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-d)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1506}
+.btn.gold:hover{background:var(--gold-d);color:#fff}
+.transport{display:flex;gap:8px;align-items:center}
+.note{font-size:.78rem;color:var(--muted);margin:8px 4px 0}
+/* now playing */
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:16px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 10px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.np-title{font-family:var(--display);font-size:1.2rem;margin:0 0 4px;line-height:1.2}
+.queue{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.q-item,.card,.list-item{cursor:pointer;border:0;background:transparent;text-align:left;color:inherit;width:100%;font:inherit}
+.q-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;text-decoration:none}
+.q-item:hover{background:var(--bg)}
+.q-item.on{background:var(--gold-s)}
+.q-item img,.q-thumb{width:72px;height:40px;object-fit:cover;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--teal));flex:none}
+.q-item b{display:block;font-size:.88rem;line-height:1.25}
+.q-item small{color:var(--muted);font-size:.75rem}
+/* badges */
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.badge.EN{background:#f6e6b6;color:#6b4e00}
+.badge.ES{background:#f8d4d4;color:#8a2a2a}
+.badge.PT{background:#d4f0eb;color:#08605a}
+.badge.original{background:#efeae0;color:#4a4438}
+.badge.bright{background:linear-gradient(90deg,#f6e6b6,#d4f0eb);color:#16443f}
+.badge.soon{background:var(--ink);color:#fff}
+/* rows / grid / list */
+.sec{margin:28px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sec-head h2{font-family:var(--display);font-size:clamp(1.4rem,2.4vw,1.9rem);margin:0;font-weight:700}
+.row{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.row::-webkit-scrollbar{height:8px}
+.row::-webkit-scrollbar-thumb{background:#d7d0c0;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;border-radius:18px;padding:0;min-width:220px;max-width:260px;scroll-snap-align:start;transition:transform .22s ease, box-shadow .22s ease}
+.grid .card{max-width:none;min-width:0}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:var(--shadow-lg);outline:none}
+.card.on .poster{box-shadow:0 0 0 3px var(--gold), var(--shadow)}
+.poster{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#e8c86a 0%,#0c7c72 100%);box-shadow:var(--shadow)}
+.poster img{width:100%;height:100%;object-fit:cover}
+.poster .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;color:#fff;font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.poster.has-img .fallback{display:none}
+.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(16,20,18,.45),rgba(16,20,18,.05) 55%);opacity:0;transition:opacity .2s}
+.card:hover .play-overlay,.card:focus-visible .play-overlay,.card.on .play-overlay{opacity:1}
+.play-ico{width:52px;height:52px;border-radius:50%;background:var(--gold);color:#1a1506;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.play-ico svg{width:22px;height:22px;margin-left:2px}
+.card-body{padding:2px 4px 4px;display:flex;flex-direction:column;gap:6px}
+.card-body h3{margin:0;font-size:.98rem;line-height:1.25;font-weight:700}
+.card-actions{display:flex;flex-wrap:wrap;gap:6px}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 9px;min-height:32px;font-size:.72rem;font-weight:700;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.mini:hover{border-color:var(--teal);color:var(--teal-d)}
+/* list */
+.list{display:flex;flex-direction:column;gap:8px}
+.list-item{display:grid;grid-template-columns:160px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+.list-item.on{box-shadow:0 0 0 2px var(--gold), var(--shadow)}
+.list-item .poster{width:160px;border-radius:12px}
+.list-item h3{margin:0 0 6px;font-size:1.05rem}
+@media (max-width:720px){
+  .list-item{grid-template-columns:112px 1fr}
+  .list-item .poster{width:112px}
+  .list-item .card-actions{grid-column:1/-1}
+}
+.empty{padding:28px 8px;color:var(--muted);text-align:center}
+.soon-card{cursor:default;opacity:.92}
+.soon-card:hover{transform:none;box-shadow:none}
+.soon-card .poster{filter:saturate(.85)}
+.soon-card .play-overlay{display:none}
+footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .card{min-width:78vw;max-width:78vw}
+}
+@media (max-width:600px){
+  .top-in{padding:10px 14px}
+  .brand small{display:none}
+  .wrap{padding:0 14px 64px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/videos/" aria-label="Xclesiasteck Video Hub">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><b>Xclesiasteck</b><small>Video Hub</small></span>
+    </a>
+    <nav class="nav-mini" aria-label="Site">
+      <a href="/">Music</a>
+      <a class="here" href="/videos/">Videos</a>
+      <a href="/english/">English</a>
+      <a href="/spanish/">Español</a>
+      <a href="/portuguese/">Português</a>
+    </nav>
+    <form class="search" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search by title" autocomplete="off" aria-label="Search videos by title">
+    </form>
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Language">
+        <button type="button" data-lang="ALL" aria-pressed="true">All</button>
+        <button type="button" data-lang="EN" aria-pressed="false">English</button>
+        <button type="button" data-lang="ES" aria-pressed="false">Español</button>
+        <button type="button" data-lang="PT" aria-pressed="false">Português</button>
+      </div>
+      <div class="seg" role="group" aria-label="Style">
+        <button type="button" data-style="ALL" aria-pressed="true">All styles</button>
+        <button type="button" data-style="bright" aria-pressed="false">Bright style</button>
+        <button type="button" data-style="original" aria-pressed="false">Original</button>
+      </div>
+      <div class="seg" role="group" aria-label="Layout">
+        <button type="button" data-view="rows" aria-pressed="true">Rows</button>
+        <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+        <button type="button" data-view="list" aria-pressed="false">List</button>
+      </div>
+      <label class="sr-only" for="sort" style="position:absolute;left:-9999px">Sort</label>
+      <select id="sort" class="sort" aria-label="Sort videos">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A–Z</option>
+        <option value="duration">Longest first</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" id="stats" aria-label="Library stats"></div>
+
+  <section class="hero" id="hero" aria-label="Now playing">
+    <div>
+      <div class="stage">
+        <div class="frame" id="frame" aria-live="polite"></div>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <h1 id="hero-title">Video Hub</h1>
+          <p class="hero-sub" id="hero-sub"></p>
+        </div>
+        <div class="hero-actions">
+          <div class="transport">
+            <button class="btn" type="button" id="prev" aria-label="Previous video">← Prev</button>
+            <button class="btn gold" type="button" id="next" aria-label="Next video">Next →</button>
+          </div>
+          <a class="btn primary" id="open-drive" href="#" target="_blank" rel="noopener">Open in Drive</a>
+          <button class="btn" type="button" id="share">Share</button>
+          <a class="btn" id="open-page" href="#" hidden>Video page</a>
+        </div>
+      </div>
+      <p class="note">These videos live on Google Drive. If a sign-in screen appears in the player, use <b>Open in Drive</b> while signed in. A second click on Drive’s play button may be needed — the player cannot start audio automatically across that iframe.</p>
+    </div>
+    <aside class="side">
+      <div class="panel">
+        <h2>Now playing</h2>
+        <p class="np-title" id="np-title">—</p>
+        <div class="badges" id="np-badges"></div>
+      </div>
+      <div class="panel">
+        <h2>Up next</h2>
+        <div class="queue" id="queue"></div>
+      </div>
+    </aside>
+  </section>
+
+  <div id="catalog"></div>
+  <section class="sec" id="coming" hidden>
+    <div class="sec-head"><h2>Coming soon</h2></div>
+    <div class="row" id="coming-row"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Xclesiasteck · Cesar Pinedo · Music videos</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const LANG = {
+    EN: { label: "English", folder: "english" },
+    ES: { label: "Español", folder: "spanish" },
+    PT: { label: "Português", folder: "portuguese" }
+  };
+  const STYLE = { original: "Original", bright: "Bright style" };
+
+  const state = { lang: "ALL", style: "ALL", q: "", view: "rows", sort: "newest", currentId: null };
+  let catalog = [];
+  let comingSoon = [];
+
+  const $ = (id) => document.getElementById(id);
+  const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+  const parseDur = (s) => {
+    const p = String(s || "0:00").split(":").map(Number);
+    return p.length === 2 ? p[0] * 60 + p[1] : 0;
+  };
+  const fmtTotal = (secs) => {
+    const h = Math.floor(secs / 3600);
+    const m = Math.floor((secs % 3600) / 60);
+    const s = secs % 60;
+    return h ? h + "h " + m + "m" : m + ":" + String(s).padStart(2, "0");
+  };
+  const drivePreview = (id) => "https://drive.google.com/file/d/" + id + "/preview?autoplay=1";
+  const driveView = (id) => "https://drive.google.com/file/d/" + id + "/view";
+  const driveThumb = (id) => "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w640";
+  const artUrl = (v) => {
+    const meta = LANG[v.lang];
+    if (!meta) return "";
+    const base = String(v.id || "").replace(/v2$/, "");
+    return "/art/" + meta.folder + "/" + base + ".svg";
+  };
+  const shareUrl = (id) => location.origin + "/videos/#" + id;
+  const hashId = () => (location.hash || "").replace(/^#/, "").trim();
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function badges(v, extra) {
+    const bits = [
+      '<span class="badge ' + escapeHtml(v.lang) + '">' + escapeHtml(v.lang) + "</span>",
+      v.length ? "<span class=\"badge\">" + escapeHtml(v.length) + "</span>" : "",
+      v.style ? '<span class="badge ' + escapeHtml(v.style) + '">' + escapeHtml(STYLE[v.style] || v.style) + "</span>" : "",
+      extra || ""
+    ];
+    return '<div class="badges">' + bits.join("") + "</div>";
+  }
+
+  function onThumbError(img) {
+    if (img.dataset.step !== "art" && img.dataset.art) {
+      img.dataset.step = "art";
+      img.src = img.dataset.art;
+      return;
+    }
+    const poster = img.closest(".poster");
+    img.remove();
+    if (poster) poster.classList.remove("has-img");
+  }
+  window._thumbErr = onThumbError;
+  window._thumbOk = (img) => { const p = img.closest(".poster"); if (p) p.classList.add("has-img"); };
+
+  function posterHTML(v, small) {
+    const title = escapeHtml(v.title);
+    const src = v.driveId ? driveThumb(v.driveId) : artUrl(v);
+    const art = artUrl(v);
+    const img = src
+      ? '<img alt="" loading="lazy" src="' + escapeHtml(src) + '" data-art="' + escapeHtml(art) + '" onload="_thumbOk(this)" onerror="_thumbErr(this)">'
+      : "";
+    return '<div class="poster' + (src ? " has-img" : "") + '">' +
+      '<div class="fallback">' + title + "</div>" + img +
+      (small ? "" : '<div class="play-overlay"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>') +
+      "</div>";
+  }
+
+  function actionsHTML(v) {
+    const bits = [
+      '<button type="button" class="mini" data-act="play" data-id="' + v.id + '">Play</button>',
+      '<a class="mini" href="' + escapeHtml(driveView(v.driveId)) + '" target="_blank" rel="noopener" data-act="stop">Open in Drive</a>',
+      '<button type="button" class="mini" data-act="share" data-id="' + v.id + '">Share</button>'
+    ];
+    if (v.page) bits.push('<a class="mini" href="' + escapeHtml(v.page) + '" data-act="stop">Video page</a>');
+    return '<div class="card-actions">' + bits.join("") + "</div>";
+  }
+
+  function cardHTML(v, opts) {
+    const on = v.id === state.currentId ? " on" : "";
+    const soon = opts && opts.soon;
+    const cls = (opts && opts.list ? "list-item" : "card") + on + (soon ? " soon-card" : "");
+    const tag = soon ? "div" : "article";
+    const playAttr = soon ? "" : ' data-act="play" data-id="' + escapeHtml(v.id) + '" tabindex="0" role="button" aria-label="Play ' + escapeHtml(v.title) + '"';
+    const note = v.note ? '<span class="badge soon">' + escapeHtml(v.note) + "</span>" : (soon ? '<span class="badge soon">Coming soon</span>' : "");
+    return "<" + tag + ' class="' + cls + '"' + playAttr + ">" +
+      posterHTML(v, !!(opts && opts.list)) +
+      '<div class="card-body"><h3>' + escapeHtml(v.title) + "</h3>" +
+      badges(v, note) +
+      (soon ? "" : actionsHTML(v)) +
+      "</div></" + tag + ">";
+  }
+
+  function filteredComing() {
+    const q = state.q.trim().toLowerCase();
+    return comingSoon.filter((v) => {
+      if (state.lang !== "ALL" && v.lang !== state.lang) return false;
+      if (state.style !== "ALL" && v.style !== state.style) return false;
+      if (q && !(v.title || "").toLowerCase().includes(q) && !(v.id || "").toLowerCase().includes(q) && !(v.note || "").toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    const list = catalog.filter((v) => {
+      if (state.lang !== "ALL" && v.lang !== state.lang) return false;
+      if (state.style !== "ALL" && v.style !== state.style) return false;
+      if (q && !(v.title || "").toLowerCase().includes(q) && !(v.id || "").toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const idx = (v) => catalog.indexOf(v);
+    list.sort((a, b) => {
+      if (state.sort === "newest") return idx(b) - idx(a);
+      if (state.sort === "oldest") return idx(a) - idx(b);
+      if (state.sort === "title") return a.title.localeCompare(b.title, "en", { sensitivity: "base" });
+      if (state.sort === "duration") return parseDur(b.length) - parseDur(a.length);
+      return 0;
+    });
+    return list;
+  }
+
+  function renderStats() {
+    const total = catalog.length;
+    const secs = catalog.reduce((n, v) => n + parseDur(v.length), 0);
+    const counts = { EN: 0, ES: 0, PT: 0 };
+    catalog.forEach((v) => { if (counts[v.lang] != null) counts[v.lang]++; });
+    $("stats").innerHTML =
+      '<span class="stat"><b>' + total + "</b> videos</span>" +
+      '<span class="stat"><b>' + fmtTotal(secs) + "</b> runtime</span>" +
+      '<span class="stat"><b>' + counts.EN + "</b> English</span>" +
+      '<span class="stat"><b>' + counts.ES + "</b> Español</span>" +
+      '<span class="stat"><b>' + counts.PT + "</b> Português</span>";
+  }
+
+  let heroGen = 0;
+  function setHero(v) {
+    const frame = $("frame");
+    const gen = ++heroGen;
+    frame.classList.add("swap");
+    setTimeout(() => {
+      if (gen !== heroGen) return;
+      frame.innerHTML = v && v.driveId
+        ? '<iframe src="' + escapeHtml(drivePreview(v.driveId)) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="' + escapeHtml(v.title) + '"></iframe>'
+        : "";
+      requestAnimationFrame(() => frame.classList.remove("swap"));
+    }, 180);
+    $("hero-title").textContent = v ? v.title : "Video Hub";
+    $("hero-sub").textContent = v
+      ? [LANG[v.lang] && LANG[v.lang].label, v.length, STYLE[v.style]].filter(Boolean).join(" · ")
+      : "";
+    $("np-title").textContent = v ? v.title : "—";
+    $("np-badges").innerHTML = v ? badges(v) : "";
+    const drive = $("open-drive");
+    if (v) { drive.href = driveView(v.driveId); drive.hidden = false; } else { drive.hidden = true; }
+    const page = $("open-page");
+    if (v && v.page) { page.href = v.page; page.hidden = false; } else { page.hidden = true; }
+  }
+
+  function renderQueue(list, current) {
+    const box = $("queue");
+    if (!current || !list.length) { box.innerHTML = '<p class="note" style="margin:0">No more videos in this view.</p>'; return; }
+    const i = Math.max(0, list.findIndex((v) => v.id === current.id));
+    const up = [];
+    for (let n = 1; n <= Math.min(5, list.length - 1); n++) up.push(list[(i + n) % list.length]);
+    if (!up.length) { box.innerHTML = '<p class="note" style="margin:0">This is the only video in this view.</p>'; return; }
+    box.innerHTML = up.map((v) =>
+      '<button type="button" class="q-item" data-act="play" data-id="' + escapeHtml(v.id) + '">' +
+      (v.driveId ? '<img alt="" src="' + escapeHtml(driveThumb(v.driveId)) + '" data-art="' + escapeHtml(artUrl(v)) + '" onerror="_thumbErr(this)">' : '<span class="q-thumb"></span>') +
+      "<div><b>" + escapeHtml(v.title) + "</b><small>" + escapeHtml(v.lang) + " · " + escapeHtml(v.length) + "</small></div></button>"
+    ).join("");
+  }
+
+  function renderCatalog(list) {
+    const root = $("catalog");
+    const useRows = state.view === "rows" && state.lang === "ALL" && state.style === "ALL" && !state.q.trim();
+    if (!list.length) {
+      root.innerHTML = '<p class="empty">No videos match that search or filter.</p>';
+      return;
+    }
+    if (useRows) {
+      const order = ["EN", "ES", "PT"];
+      root.innerHTML = order.map((lang) => {
+        const items = list.filter((v) => v.lang === lang);
+        if (!items.length) return "";
+        return '<section class="sec"><div class="sec-head"><h2>' + escapeHtml(LANG[lang].label) + "</h2></div>" +
+          '<div class="row">' + items.map((v) => cardHTML(v)) + "</div></section>";
+      }).join("");
+      return;
+    }
+    const wrap = state.view === "list" ? "list" : "grid";
+    root.innerHTML = '<section class="sec"><div class="sec-head"><h2>Videos</h2></div><div class="' + wrap + '">' +
+      list.map((v) => cardHTML(v, { list: state.view === "list" })) + "</div></section>";
+  }
+
+  function renderComing() {
+    const items = filteredComing();
+    const sec = $("coming");
+    const row = $("coming-row");
+    if (!items.length) { sec.hidden = true; row.innerHTML = ""; return; }
+    sec.hidden = false;
+    row.innerHTML = items.map((v) => cardHTML(v, { soon: true })).join("");
+  }
+
+  function render() {
+    const list = filtered();
+    const current = catalog.find((v) => v.id === state.currentId) || list[0] || catalog[catalog.length - 1];
+    renderStats();
+    renderCatalog(list);
+    renderComing();
+    renderQueue(list, current);
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+    document.querySelectorAll("[data-style]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.style === state.style)));
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
+  }
+
+  function play(id, opts) {
+    const v = catalog.find((x) => x.id === id);
+    if (!v) { toast("That video is not in the hub yet."); return; }
+    const o = opts || {};
+    const changed = state.currentId !== id;
+    state.currentId = id;
+    if (o.clearFilters) {
+      state.lang = "ALL";
+      state.style = "ALL";
+      state.q = "";
+      const qel = $("q");
+      if (qel) qel.value = "";
+    }
+    if (changed || o.force) setHero(v);
+    if (o.updateHash !== false) history.replaceState(null, "", "#" + id);
+    render();
+    if (o.scroll !== false) $("hero").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function step(dir) {
+    const list = filtered();
+    if (!list.length) return;
+    let i = list.findIndex((v) => v.id === state.currentId);
+    if (i < 0) i = 0;
+    play(list[(i + dir + list.length) % list.length].id);
+  }
+
+  async function share(id) {
+    const url = shareUrl(id);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        toast("Link copied");
+        return;
+      }
+    } catch (e) {}
+    window.prompt("Copy this link", url);
+  }
+
+  document.querySelector(".controls").addEventListener("click", (e) => {
+    const lang = e.target.closest("[data-lang]");
+    const style = e.target.closest("[data-style]");
+    const view = e.target.closest("[data-view]");
+    if (lang) { state.lang = lang.dataset.lang; render(); }
+    if (style) { state.style = style.dataset.style; render(); }
+    if (view) { state.view = view.dataset.view; render(); }
+  });
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  $("share").addEventListener("click", () => state.currentId && share(state.currentId));
+
+  document.body.addEventListener("click", (e) => {
+    const stop = e.target.closest("[data-act='stop']");
+    if (stop) e.stopPropagation();
+    const shareBtn = e.target.closest("[data-act='share']");
+    if (shareBtn) { e.preventDefault(); e.stopPropagation(); share(shareBtn.dataset.id); return; }
+    const playBtn = e.target.closest("[data-act='play']");
+    if (playBtn) { e.preventDefault(); play(playBtn.dataset.id); }
+  });
+  document.body.addEventListener("keydown", (e) => {
+    const playBtn = e.target.closest("[data-act='play']");
+    if (playBtn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); play(playBtn.dataset.id); }
+  });
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  });
+  window.addEventListener("hashchange", () => {
+    const id = hashId();
+    if (id && catalog.some((v) => v.id === id)) play(id, { updateHash: false, clearFilters: true });
+  });
+
+  fetch("videos.json", { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error("catalog"); return r.json(); })
+    .then((data) => {
+      catalog = data.videos || [];
+      comingSoon = data.comingSoon || [];
+      const wanted = hashId();
+      const start = catalog.find((v) => v.id === wanted) || catalog[catalog.length - 1];
+      if (start) play(start.id, { updateHash: !wanted, scroll: false, force: true, clearFilters: !!wanted });
+      else render();
+    })
+    .catch(() => {
+      $("catalog").innerHTML = '<p class="empty">Could not load the video list. Refresh, or check videos.json.</p>';
+    });
+})();
+</script>
+</body>
+</html>
