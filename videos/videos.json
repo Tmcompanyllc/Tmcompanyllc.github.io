@@ -107,16 +107,17 @@
       "lang": "EN",
       "style": "bright",
       "driveId": "1Cy-o4iBGh7bYqiP09U-ZGAVxJilzndpZ"
-    }
-  ],
-  "comingSoon": [
+    },
     {
       "id": "en04v2",
       "title": "Dust on My Hands",
+      "length": "3:44",
       "lang": "EN",
       "style": "bright",
-      "note": "Bright re-render"
-    },
+      "driveId": "1pQ5vDMs7x7aiXgUELEtjm2hYdm-1xIIP"
+    }
+  ],
+  "comingSoon": [
     {
       "id": "en03v2",
       "title": "Dust Into Crown",
