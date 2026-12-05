@@ -123,16 +123,17 @@
       "lang": "EN",
       "style": "bright",
       "driveId": "1ZmlIu-lFjFmKvaII8rt3QLDEYcYV67PX"
-    }
-  ],
-  "comingSoon": [
+    },
     {
       "id": "es18v2",
       "title": "Buscando en Todos los Lugares Equivocados",
+      "length": "3:48",
       "lang": "ES",
       "style": "bright",
-      "note": "Bright re-render"
-    },
+      "driveId": "1VIQmVo6Y8NNHwk2vZU3cdBgKk-59tsqq"
+    }
+  ],
+  "comingSoon": [
     {
       "id": "en22v2",
       "title": "Prepare to Be Surprised",
