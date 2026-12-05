@@ -83,15 +83,17 @@
       "lang": "ES",
       "style": "bright",
       "driveId": "1e_WSTTMkrTyYPbvQZc0EkEXcHmCfYz1c"
-    }
-  ],
-  "comingSoon": [
+    },
     {
       "id": "es27",
       "title": "El Verdadero Rey Dentro de Ti",
+      "length": "4:52",
       "lang": "ES",
-      "style": "bright"
-    },
+      "style": "bright",
+      "driveId": "1Y72XIBBK4Vi4hd5MliXWZpGFzFZwgybq"
+    }
+  ],
+  "comingSoon": [
     {
       "id": "en23",
       "title": "Pride Before the Fall",
