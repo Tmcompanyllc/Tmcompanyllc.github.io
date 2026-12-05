@@ -99,16 +99,17 @@
       "lang": "EN",
       "style": "bright",
       "driveId": "19M6FkyfPMBQ7GoNn0o7LxQteGWdWkTAd"
-    }
-  ],
-  "comingSoon": [
+    },
     {
       "id": "en15v2",
       "title": "Let the Thunder Roll",
+      "length": "3:49",
       "lang": "EN",
       "style": "bright",
-      "note": "Bright re-render"
-    },
+      "driveId": "1Cy-o4iBGh7bYqiP09U-ZGAVxJilzndpZ"
+    }
+  ],
+  "comingSoon": [
     {
       "id": "en04v2",
       "title": "Dust on My Hands",
