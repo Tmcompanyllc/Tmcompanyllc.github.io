@@ -131,15 +131,15 @@
       "lang": "ES",
       "style": "bright",
       "driveId": "1VIQmVo6Y8NNHwk2vZU3cdBgKk-59tsqq"
-    }
-  ],
-  "comingSoon": [
+    },
     {
       "id": "en22v2",
       "title": "Prepare to Be Surprised",
+      "length": "4:01",
       "lang": "EN",
       "style": "bright",
-      "note": "Bright re-render"
+      "driveId": "1oAep-00DBhobJQx8Rk2EVJPh_-syg3xm"
     }
-  ]
+  ],
+  "comingSoon": []
 }
