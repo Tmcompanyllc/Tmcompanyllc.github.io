@@ -93,8 +93,23 @@ select.sort{background:var(--surface);border:1px solid var(--line);padding:8px 3
 }
 .stage{background:#111;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);position:relative}
 .frame{position:relative;width:100%;aspect-ratio:1280/704;background:#0b0b0b}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:1;transition:opacity .35s ease}
+.frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0b0b}
+.frame iframe{opacity:1;transition:opacity .35s ease}
+.frame video{object-fit:contain;z-index:1}
 .frame.swap iframe{opacity:0}
+.player-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;cursor:pointer}
+.player-overlay .player-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.player-overlay .hero-play{position:relative;z-index:2;border:0;background:transparent;padding:0;cursor:pointer}
+.player-overlay .hero-play .play-ico{width:72px;height:72px;box-shadow:0 14px 32px -8px rgba(0,0,0,.55)}
+.player-overlay .hero-play .play-ico svg{width:28px;height:28px;margin-left:3px}
+.player-overlay.is-playing{opacity:0;pointer-events:none;transition:opacity .25s ease}
+.player-overlay.is-fallback .hero-play{display:none}
+.player-overlay.is-embed{pointer-events:none}
+.player-overlay.is-embed .player-poster{display:none}
+.player-overlay.is-embed .player-fallback{pointer-events:auto}
+.player-fallback{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:16px 18px 18px;background:linear-gradient(to top,rgba(10,14,12,.92),rgba(10,14,12,.65) 60%,transparent);color:#fff;text-align:center;cursor:default}
+.player-fallback p{margin:0 0 10px;font-size:.9rem;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.player-fallback .fallback-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;justify-content:space-between;padding:14px 4px 0}
 .hero-meta h1{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.15;margin:0 0 4px;font-weight:700}
 .hero-sub{color:var(--muted);margin:0;font-size:.95rem}
@@ -150,7 +165,7 @@ select.sort{background:var(--surface);border:1px solid var(--line);padding:8px 3
 .poster img{width:100%;height:100%;object-fit:cover}
 .poster .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;color:#fff;font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.35)}
 .poster.has-img .fallback{display:none}
-.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(16,20,18,.45),rgba(16,20,18,.05) 55%);opacity:0;transition:opacity .2s}
+.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(16,20,18,.45),rgba(16,20,18,.05) 55%);opacity:0;transition:opacity .2s;pointer-events:none}
 .card:hover .play-overlay,.card:focus-visible .play-overlay,.card.on .play-overlay{opacity:1}
 .play-ico{width:52px;height:52px;border-radius:50%;background:var(--gold);color:#1a1506;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
 .play-ico svg{width:22px;height:22px;margin-left:2px}
@@ -258,7 +273,7 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
           <a class="btn" id="open-page" href="#" hidden>Video page</a>
         </div>
       </div>
-      <p class="note">These videos live on Google Drive. If a sign-in screen appears in the player, use <b>Open in Drive</b> while signed in. A second click on Drive’s play button may be needed — the player cannot start audio automatically across that iframe.</p>
+      <p class="note">Click a video card, the play button, or the player itself to start watching. These videos live on Google Drive. If a video cannot start here, use <b>Open in Drive</b> while signed in. For one-click playback on this page, each file needs to be shared as “Anyone with the link.”</p>
     </div>
     <aside class="side">
       <div class="panel">
@@ -315,6 +330,8 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
   const drivePreview = (id) => "https://drive.google.com/file/d/" + id + "/preview?autoplay=1";
   const driveView = (id) => "https://drive.google.com/file/d/" + id + "/view";
   const driveThumb = (id) => "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w640";
+  const driveStream = (id) => "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(id) + "&confirm=t";
+  const playIconSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   const artUrl = (v) => {
     const meta = LANG[v.lang];
     if (!meta) return "";
@@ -436,17 +453,7 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
   }
 
   let heroGen = 0;
-  function setHero(v) {
-    const frame = $("frame");
-    const gen = ++heroGen;
-    frame.classList.add("swap");
-    setTimeout(() => {
-      if (gen !== heroGen) return;
-      frame.innerHTML = v && v.driveId
-        ? '<iframe src="' + escapeHtml(drivePreview(v.driveId)) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="' + escapeHtml(v.title) + '"></iframe>'
-        : "";
-      requestAnimationFrame(() => frame.classList.remove("swap"));
-    }, 180);
+  function setMeta(v) {
     $("hero-title").textContent = v ? v.title : "Video Hub";
     $("hero-sub").textContent = v
       ? [LANG[v.lang] && LANG[v.lang].label, v.length, STYLE[v.style]].filter(Boolean).join(" · ")
@@ -454,9 +461,85 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
     $("np-title").textContent = v ? v.title : "—";
     $("np-badges").innerHTML = v ? badges(v) : "";
     const drive = $("open-drive");
-    if (v) { drive.href = driveView(v.driveId); drive.hidden = false; } else { drive.hidden = true; }
+    if (v && v.driveId) { drive.href = driveView(v.driveId); drive.hidden = false; } else { drive.hidden = true; }
     const page = $("open-page");
     if (v && v.page) { page.href = v.page; page.hidden = false; } else { page.hidden = true; }
+  }
+
+  function embedDrivePreview() {
+    const v = catalog.find((x) => x.id === state.currentId);
+    if (!v || !v.driveId) return;
+    const frame = $("frame");
+    if (!frame || frame.querySelector("iframe")) return;
+    const video = frame.querySelector("video");
+    if (video) {
+      video.pause();
+      video.hidden = true;
+    }
+    const ifr = document.createElement("iframe");
+    ifr.src = drivePreview(v.driveId);
+    ifr.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+    ifr.setAttribute("allowfullscreen", "");
+    ifr.title = v.title;
+    const overlay = frame.querySelector(".player-overlay");
+    frame.insertBefore(ifr, overlay || null);
+    if (overlay) overlay.classList.add("is-embed");
+  }
+
+  function setHero(v, opts) {
+    const o = opts || {};
+    const frame = $("frame");
+    const gen = ++heroGen;
+    frame.classList.remove("swap");
+    setMeta(v);
+    if (!v || !v.driveId) {
+      frame.innerHTML = "";
+      return;
+    }
+    const title = escapeHtml(v.title);
+    const poster = escapeHtml(driveThumb(v.driveId));
+    const art = escapeHtml(artUrl(v));
+    const view = escapeHtml(driveView(v.driveId));
+    frame.innerHTML =
+      '<video class="player-video" playsinline controls preload="metadata" title="' + title + '" poster="' + poster + '"></video>' +
+      '<div class="player-overlay" data-act="hero-play" role="button" tabindex="0" aria-label="Play ' + title + '">' +
+        '<img class="player-poster" alt="" src="' + poster + '" data-art="' + art + '" onerror="_thumbErr(this)">' +
+        '<button type="button" class="hero-play" aria-label="Play ' + title + '"><span class="play-ico">' + playIconSVG + "</span></button>" +
+        '<div class="player-fallback" hidden>' +
+          "<p>This video could not start here. It lives on Google Drive and may still be private.</p>" +
+          '<div class="fallback-actions">' +
+            '<a class="btn gold" href="' + view + '" target="_blank" rel="noopener" data-act="stop">Open in Drive</a>' +
+            '<button type="button" class="btn" data-act="embed-drive">Try Drive player</button>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    const video = frame.querySelector("video");
+    const overlay = frame.querySelector(".player-overlay");
+    const fallback = frame.querySelector(".player-fallback");
+    const showFallback = () => {
+      if (gen !== heroGen) return;
+      try { video.pause(); } catch (e) {}
+      video.removeAttribute("src");
+      video.load();
+      video.hidden = true;
+      fallback.hidden = false;
+      overlay.classList.add("is-fallback");
+      overlay.classList.remove("is-playing");
+    };
+    const hideOverlay = () => {
+      if (gen !== heroGen) return;
+      overlay.classList.add("is-playing");
+      overlay.classList.remove("is-fallback");
+      fallback.hidden = true;
+      video.hidden = false;
+    };
+    video.addEventListener("playing", hideOverlay);
+    video.addEventListener("error", showFallback);
+    video.src = driveStream(v.driveId);
+    if (o.autoplay) {
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { if (gen === heroGen && video.error) showFallback(); });
+    }
   }
 
   function renderQueue(list, current) {
@@ -520,7 +603,6 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
     const v = catalog.find((x) => x.id === id);
     if (!v) { toast("That video is not in the hub yet."); return; }
     const o = opts || {};
-    const changed = state.currentId !== id;
     state.currentId = id;
     if (o.clearFilters) {
       state.lang = "ALL";
@@ -529,10 +611,27 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
       const qel = $("q");
       if (qel) qel.value = "";
     }
-    if (changed || o.force) setHero(v);
+    const autoplay = o.user !== false && o.autoplay !== false;
+    setHero(v, { autoplay: autoplay });
     if (o.updateHash !== false) history.replaceState(null, "", "#" + id);
     render();
     if (o.scroll !== false) $("hero").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function startCurrent() {
+    if (!state.currentId) return;
+    const frame = $("frame");
+    const video = frame && frame.querySelector("video.player-video");
+    const fallback = frame && frame.querySelector(".player-fallback");
+    const inFallback = fallback && !fallback.hidden;
+    if (video && !video.error && !inFallback) {
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {
+        if (video.error) play(state.currentId, { scroll: false });
+      });
+      return;
+    }
+    play(state.currentId, { scroll: false });
   }
 
   function step(dir) {
@@ -571,15 +670,24 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
 
   document.body.addEventListener("click", (e) => {
     const stop = e.target.closest("[data-act='stop']");
-    if (stop) e.stopPropagation();
+    if (stop) return;
     const shareBtn = e.target.closest("[data-act='share']");
     if (shareBtn) { e.preventDefault(); e.stopPropagation(); share(shareBtn.dataset.id); return; }
+    const embedBtn = e.target.closest("[data-act='embed-drive']");
+    if (embedBtn) { e.preventDefault(); e.stopPropagation(); embedDrivePreview(); return; }
+    const heroPlay = e.target.closest("[data-act='hero-play']");
+    if (heroPlay) { e.preventDefault(); startCurrent(); return; }
     const playBtn = e.target.closest("[data-act='play']");
     if (playBtn) { e.preventDefault(); play(playBtn.dataset.id); }
   });
   document.body.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const stop = e.target.closest("[data-act='stop']");
+    if (stop) return;
+    const heroPlay = e.target.closest("[data-act='hero-play']");
+    if (heroPlay) { e.preventDefault(); startCurrent(); return; }
     const playBtn = e.target.closest("[data-act='play']");
-    if (playBtn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); play(playBtn.dataset.id); }
+    if (playBtn) { e.preventDefault(); play(playBtn.dataset.id); }
   });
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) || "";
@@ -599,7 +707,7 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
       comingSoon = data.comingSoon || [];
       const wanted = hashId();
       const start = catalog.find((v) => v.id === wanted) || catalog[catalog.length - 1];
-      if (start) play(start.id, { updateHash: !wanted, scroll: false, force: true, clearFilters: !!wanted });
+      if (start) play(start.id, { updateHash: !wanted, scroll: false, user: false, clearFilters: !!wanted });
       else render();
     })
     .catch(() => {
