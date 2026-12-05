@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Video Database — XclesiastecK BookHub (demo)</title><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head><body>
+<main class="wrap">
+<div class="pagehead"><h1>Interview Video Database <span class="demo">DEMO</span></h1><p>Author interviews, organized like the XclesiastecK video hub. <b>Demo entries</b> — fictional authors and books only. <b>Streams from original source only — no re-hosted copies.</b></p></div>
+<div class="note">The live version uses each source’s official YouTube or podcast embed, or a “Watch on source” link, and always links back to the original with credit. Here, fictional entries show an embed-frame placeholder and a canonical link pointing to <code>#</code>.</div>
+<div class="grid g2" style="grid-template-columns:2fr 1fr" id="stage"><div class="card" id="player"></div><div class="card" style="max-height:560px;overflow:auto"><h4 style="margin-top:0">Transcript <span class="demo">MOCK</span></h4><div id="tr"></div></div></div>
+<div class="card" style="margin:16px 0"><div class="grid g4"><label class="f"><span>Search titles &amp; transcripts</span><input type="text" id="q" placeholder="e.g. revision, lighthouse"></label><label class="f"><span>Author</span><select id="fa"></select></label><label class="f"><span>Genre</span><select id="fg"></select></label><label class="f"><span>Category</span><select id="fc"></select></label><label class="f"><span>Platform</span><select id="fp"></select></label><label class="f"><span>Duration</span><select id="fd"><option value="">Any</option><option value="s">Under 20 min</option><option value="m">20–30 min</option><option value="l">Over 30 min</option></select></label></div></div>
+<div id="rows"></div>
+</main>
+<script src="assets/core.js"></script><script src="assets/data-core.js"></script><script src="assets/social.js"></script><script src="assets/interviews.js"></script>
+</body></html>
