@@ -115,16 +115,17 @@
       "lang": "EN",
       "style": "bright",
       "driveId": "1pQ5vDMs7x7aiXgUELEtjm2hYdm-1xIIP"
-    }
-  ],
-  "comingSoon": [
+    },
     {
       "id": "en03v2",
       "title": "Dust Into Crown",
+      "length": "3:59",
       "lang": "EN",
       "style": "bright",
-      "note": "Bright re-render"
-    },
+      "driveId": "1ZmlIu-lFjFmKvaII8rt3QLDEYcYV67PX"
+    }
+  ],
+  "comingSoon": [
     {
       "id": "es18v2",
       "title": "Buscando en Todos los Lugares Equivocados",
