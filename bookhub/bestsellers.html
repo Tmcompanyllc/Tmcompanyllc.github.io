@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestsellers — XclesiastecK BookHub (demo)</title><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head><body>
+<main class="wrap">
+<div class="pagehead"><h1>Bestsellers <span class="demo">SAMPLE DATA</span></h1><p>A live-feel chart of <b>fictional books and authors</b>. Titles and sales figures are sample data — not real books and not real sales.</p></div>
+<div class="card" style="padding:0;overflow:hidden"><div style="white-space:nowrap;overflow:hidden;background:var(--ink);color:#fff;font:600 13px system-ui;padding:9px 0"><span id="btick" style="display:inline-block;padding-left:100%;animation:tick2 70s linear infinite"></span></div></div>
+<div class="row sp" style="margin:14px 0"><div class="tabs" style="margin:0" id="tf"></div><span class="tiny">Last updated: <b id="upd"></b> (sample data, simulated live)</span></div>
+<div class="chips" id="lists"></div>
+<div class="scroll"><table class="tbl" id="bs"></table></div>
+<div class="row" style="margin-top:12px"><button class="btn p" id="more">Show top 25</button><span class="tiny">Sample data — fictional titles, authors and units/week.</span></div>
+</main>
+<style>@keyframes tick2{to{transform:translateX(-100%)}}#bs tr{transition:transform .5s}</style>
+<script src="assets/core.js"></script><script src="assets/data-core.js"></script><script src="assets/bestsellers.js"></script>
+</body></html>

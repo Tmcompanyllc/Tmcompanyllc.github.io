@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Cover Studio — XclesiastecK BookHub (demo)</title><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head><body>
+<main class="wrap">
+<div class="pagehead"><h1>AI Cover Studio <span class="demo">DEMO</span></h1><p>A membership benefit. Choose a style, generate options, revise in rounds, then preview the full wrap, bookazine, magazine, ebook and social sizes. Covers are drawn with CSS/SVG — <b>no real image generation</b>.</p></div>
+<div class="track"><div class="on">Review</div><div class="cur">Cover Studio</div><div>Format</div><div>Layout</div><div>Pool</div></div>
+<div class="card row sp" style="margin:12px 0"><div style="flex:1;min-width:220px"><b id="memlbl"></b><div class="bar" style="margin-top:6px"><i id="membar"></i></div></div><span class="tiny">Membership meter (demo) — no billing</span></div>
+<div class="grid g2" style="grid-template-columns:minmax(280px,1fr) 2fr">
+<div class="card"><h3>Controls</h3>
+<label class="f"><span>Title</span><input type="text" id="ctitle" value="The Builder’s Daughter"></label><label class="f"><span>Author</span><input type="text" id="cauth" value="Mara Lindqvist"></label>
+<label class="f"><span>Genre style</span><select id="cgen"><option>Christian fiction</option><option>YA fantasy</option><option>Devotional</option><option>Business</option><option>Kids</option><option>Romance</option></select></label>
+<div class="f"><span>Color palette</span><div class="row" id="cpal"></div></div>
+<label class="f"><span>Typography pairing</span><select id="cfont"></select></label>
+<label class="f"><span>Imagery</span><select id="cimg"><option>sunrise</option><option>coast</option><option>city</option><option>rays</option><option>abstract</option><option>typographic</option></select></label>
+<label class="f"><span>Layout</span><select id="clay"><option>centered</option><option>bottom</option><option>top</option><option>frame</option></select></label>
+<div class="row"><button class="btn p" id="cgo">Generate covers</button><button class="btn" id="cai">✨ Let AI choose</button></div><p class="tiny" id="cnote"></p></div>
+<div><div class="grid g3" id="copts"></div><p class="tiny" id="chint">Press “Generate covers” to see 6 options.</p></div></div>
+<section id="studio" style="margin-top:26px" hidden><div class="grid g2" style="grid-template-columns:minmax(260px,320px) 1fr"><div class="card"><h3>Selected cover — revisions</h3><div id="cmain"></div><label class="f" style="margin-top:10px"><span>Edit request (keywords: bigger/smaller title, warmer/cooler, darker/lighter, bigger author)</span><input type="text" id="cedit" placeholder="bigger title, warmer colors"></label><div class="row"><button class="btn p s" id="capply">Apply edit</button><button class="btn s" id="clock">🔒 Lock look</button><button class="btn s" id="cregen">↻ Regenerate imagery</button></div><p class="tiny" id="cstate"></p><h4 style="margin-top:12px">Version history</h4><div id="cver" class="sm"></div></div>
+<div class="card"><div class="row sp"><h3 style="margin:0">Format preview</h3><label class="f" style="margin:0"><span class="tiny">Pages (for spine)</span><input type="number" id="cpages" value="300" min="24" max="900" style="width:100px"></label></div><div class="chips" id="cfmt"></div><div class="scroll" style="padding:14px;text-align:center;background:var(--bg2)" id="cprev"></div><p class="tiny" id="cpnote"></p></div></div></section>
+</main>
+<script src="assets/core.js"></script><script src="assets/data-core.js"></script><script src="assets/covers.js"></script>
+</body></html>

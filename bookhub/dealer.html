@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealer profile — XclesiastecK BookHub (demo)</title><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head><body>
+<main class="wrap"><div class="crumb"><a href="rare.html">← Rare &amp; Antique Books</a> · <span class="demo">DEMO PROFILE</span> Fictional dealer</div><div id="dp"></div><div id="soc" style="margin:18px 0 40px"></div></main>
+<script src="assets/core.js"></script><script src="assets/data-core.js"></script><script src="assets/data-events.js"></script><script src="assets/data-lib.js"></script><script src="assets/social.js"></script><script>
+(function(){const d=DATA.dealer(qs('id'))||DATA.dealers[0];document.title=d.name+' — demo';const items=DATA.rare.filter(r=>r.dealer===d.id);
+$('#dp').innerHTML='<div class="card" style="background:linear-gradient(135deg,#fff,var(--teal-l))"><div class="row">'+avatar(d.name,d.color,84)+'<div><span class="badge b-ver">✓ Verified dealer (demo)</span><h1 style="margin:4px 0;font-size:clamp(26px,5vw,40px)">'+esc(d.name)+'</h1><div class="muted">'+esc(d.city)+' · since '+d.since+' · '+d.sales+' sales (demo)</div><div>'+stars(d.rating)+' <b>'+d.rating+'</b></div><p>'+esc(d.bio)+'</p></div></div></div><h3 style="margin-top:18px">Listings</h3><div class="grid g3">'+items.map(r=>'<a class="tile" href="rare-item.html?id='+r.id+'"><b>'+esc(r.title)+'</b><span>'+r.rarity+' · '+money(r.price)+'</span></a>').join('')+'</div>';
+Social.mount($('#soc'),{kind:'dealer',id:d.id,name:d.name,color:d.color,verified:true,sub:'Rare book dealer · '+d.city,events:[],about:'<div class="card"><p>'+esc(d.bio)+'</p></div>'})})();
+</script>
+</body></html>
