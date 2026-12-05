@@ -48,7 +48,7 @@ input[type=text],input[type=search],textarea{width:100%;padding:12px 14px;border
 textarea{min-height:80px}
 .stat{color:var(--mut);font-size:12px;margin:6px 0}
 #list{max-height:70vh;overflow:auto;margin:0 -6px;padding:0 6px}
-.item{display:block;border-radius:14px;padding:8px;margin:2px 0;transition:background .2s;cursor:pointer}
+.item{display:block;border-radius:14px;padding:8px;margin:2px 0;transition:background .2s;cursor:pointer}.item:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .item:hover{background:rgba(255,255,255,.05)}.item.cur{background:color-mix(in srgb,var(--acc) 16%,transparent)}
 .ih{display:flex;gap:10px;align-items:center}
 .ih input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--acc)}

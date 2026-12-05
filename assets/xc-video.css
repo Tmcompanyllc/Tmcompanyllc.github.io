@@ -53,7 +53,7 @@ button[disabled]{opacity:.35;cursor:not-allowed}
 #lyrics .none{color:var(--mut)}
 .note{color:var(--mut);font-size:11px}.foot{text-align:center;margin-top:24px}
 #list{position:relative;max-height:70vh;overflow:auto}
-.row{display:flex;align-items:center;gap:10px;padding:7px;border-radius:12px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;padding:7px;border-radius:12px;cursor:pointer}.row:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row:hover{background:rgba(255,255,255,.05)}.row.cur{background:color-mix(in srgb,var(--acc) 18%,transparent)}
 .row img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
 .row .mt{flex:1;min-width:0}.row b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
