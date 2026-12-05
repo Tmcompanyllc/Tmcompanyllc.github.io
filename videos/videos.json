@@ -91,15 +91,17 @@
       "lang": "ES",
       "style": "bright",
       "driveId": "1Y72XIBBK4Vi4hd5MliXWZpGFzFZwgybq"
-    }
-  ],
-  "comingSoon": [
+    },
     {
       "id": "en23",
       "title": "Pride Before the Fall",
+      "length": "4:07",
       "lang": "EN",
-      "style": "bright"
-    },
+      "style": "bright",
+      "driveId": "19M6FkyfPMBQ7GoNn0o7LxQteGWdWkTAd"
+    }
+  ],
+  "comingSoon": [
     {
       "id": "en15v2",
       "title": "Let the Thunder Roll",
