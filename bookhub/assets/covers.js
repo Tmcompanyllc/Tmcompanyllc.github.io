@@ -1,0 +1,69 @@
+/* AI Cover Studio — DEMO. Covers drawn in SVG; no image generation. */
+(function(){
+const PALS=[['Sunrise',['#fff3d6','#f3b53f','#0f9d94']],['Teal Coast',['#d8f3ef','#0f9d94','#f3b53f']],['Coral Day',['#ffe3d6','#ff8a5b','#0a7c75']],['Sky',['#e3f1ff','#2a7de1','#f3b53f']],['Meadow',['#eefad7','#3aa655','#ff8a5b']],['Blush',['#ffe6f0','#e35d6a','#0f9d94']],['Gold Hour',['#fff7e0','#e98a2d','#1d2b2a']],['Lilac',['#f1e6ff','#8a5ad1','#f3b53f']]];
+const FONTS=[['Classic serif','Georgia,serif','system-ui'],['Modern sans','"Trebuchet MS",system-ui','system-ui'],['Storybook','"Palatino Linotype",Palatino,serif','Georgia,serif'],['Bold display','Impact,"Arial Black",sans-serif','system-ui'],['Elegant italic','Georgia,serif','Georgia,serif']];
+const ex=h=>h.length===4?'#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h;const mix=(a,b,t)=>{a=ex(a);b=ex(b);const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+let spec=null,locked=false,vers=[],sel=-1,round=0;
+const used=()=>store.get('cover.used',3);
+const mem=()=>{const u=used();$('#memlbl').textContent='Pro: '+(10-u)+' of 10 covers left this month (demo)';$('#membar').style.width=((10-u)*10)+'%'};mem();
+$('#cpal').innerHTML=PALS.map((p,i)=>'<button class="chip" data-p="'+i+'" title="'+p[0]+'" style="padding:0;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,'+p[1][0]+' 33%,'+p[1][1]+' 33% 66%,'+p[1][2]+' 66%)"></button>').join('');
+$('#cfont').innerHTML=FONTS.map((f,i)=>'<option value="'+i+'">'+f[0]+'</option>').join('');
+let palI=0;const setPal=i=>{palI=i;$$('#cpal .chip').forEach((c,k)=>c.classList.toggle('on',k===i));$$('#cpal .chip').forEach((c,k)=>c.style.outline=k===i?'3px solid var(--teal)':'none')};setPal(0);
+$('#cpal').onclick=e=>{const p=e.target.dataset.p;if(p!=null)setPal(+p)};
+const GENDEF={'Christian fiction':{img:'sunrise',lay:'centered',pal:0,font:0},'YA fantasy':{img:'coast',lay:'bottom',pal:3,font:3},Devotional:{img:'rays',lay:'centered',pal:6,font:4},Business:{img:'city',lay:'top',pal:1,font:1},Kids:{img:'abstract',lay:'frame',pal:4,font:2},Romance:{img:'sunrise',lay:'bottom',pal:5,font:4}};
+function svg(s,W,H){const pal=s.pal.slice();const bg=pal[0],c1=pal[1],c2=pal[2];const hs=H/450,ws=W/300;const ink=s.dark?'#ffffff':mix(c2,'#1d2b2a',.55);const tsz=Math.round((W>H?34:30)*s.tscale*(W/300));let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(s.title)} cover (demo)"><defs><linearGradient id="g${s.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="${mix(bg,c1,.55)}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g${s.id})"/>`;
+ const r=rng(s.seed);const hy=H*(s.lay==='top'?.78:.62);
+ if(s.img==='sunrise'||s.img==='coast'){o+=`<circle cx="${W*(.3+r()*.4)}" cy="${hy-30*hs}" r="${W*.2}" fill="${c1}" opacity=".95"/>`;for(let i=0;i<9;i++){const a=Math.PI*(1+i/8);o+=`<line x1="${W*.5}" y1="${hy-30*hs}" x2="${W*.5+Math.cos(a)*W}" y2="${hy-30*hs+Math.sin(a)*W}" stroke="${c1}" stroke-opacity=".12" stroke-width="10"/>`}
+  if(s.img==='sunrise')o+=`<path d="M0 ${hy} Q${W*.25} ${hy-50*hs} ${W*.5} ${hy} T${W} ${hy} V${H} H0Z" fill="${c2}" opacity=".9"/><path d="M0 ${hy+30*hs} Q${W*.3} ${hy-10*hs} ${W*.6} ${hy+30*hs} T${W} ${hy+20*hs} V${H} H0Z" fill="${mix(c2,'#000',.18)}"/>`;
+  else for(let k=0;k<4;k++)o+=`<path d="M0 ${hy+k*28*hs} q${W*.12} -18 ${W*.25} 0 t${W*.25} 0 t${W*.25} 0 t${W*.25} 0 V${H} H0Z" fill="${mix(c2,'#fff',.1*k)}" opacity=".9"/>`}
+ if(s.img==='city'){o+=`<circle cx="${W*.75}" cy="${hy-70*hs}" r="${W*.13}" fill="${c1}"/>`;for(let i=0;i<9;i++){const bw=W/9,bh=(40+r()*120)*hs;o+=`<rect x="${i*bw}" y="${hy+40*hs-bh}" width="${bw-3}" height="${bh+H}" fill="${mix(c2,'#fff',.1+r()*.2)}"/>`;for(let j=0;j<4;j++)o+=`<rect x="${i*bw+6}" y="${hy+48*hs-bh+j*16}" width="6" height="8" fill="${c1}" opacity=".8"/>`}}
+ if(s.img==='rays'){for(let i=0;i<14;i++){const a=Math.PI*2*i/14;o+=`<line x1="${W/2}" y1="${H*.42}" x2="${W/2+Math.cos(a)*W}" y2="${H*.42+Math.sin(a)*W}" stroke="${c1}" stroke-opacity=".25" stroke-width="14"/>`}o+=`<circle cx="${W/2}" cy="${H*.42}" r="${W*.16}" fill="${c1}"/><path d="M${W/2-8} ${H*.34}h16v${W*.16}h${W*.1}v14h-${W*.1}v${W*.12}h-16v-${W*.12}h-${W*.1}v-14h${W*.1}z" fill="#fff" opacity=".9"/>`}
+ if(s.img==='abstract'){for(let i=0;i<6;i++)o+=`<circle cx="${r()*W}" cy="${r()*H*.7+H*.1}" r="${W*(.1+r()*.22)}" fill="${[c1,c2,mix(c1,'#fff',.4)][i%3]}" opacity=".55"/>`}
+ if(s.img==='typographic')o+=`<text x="${W/2}" y="${H*.5}" text-anchor="middle" font-family="${s.font[1]}" font-size="${W*.7}" fill="${c1}" opacity=".35" font-weight="900">${esc((s.title||'B')[0])}</text>`;
+ if(s.lay==='frame')o+=`<rect x="${W*.07}" y="${W*.07}" width="${W*.86}" height="${H-W*.14}" fill="none" stroke="${ink}" stroke-width="3" opacity=".8"/>`;
+ const ty=s.lay==='top'?H*.17:s.lay==='bottom'?H*.78:s.lay==='frame'?H*.3:H*.24;
+ const lines=wrap(s.title,Math.floor(W*.82/(tsz*.52)));const fillT=s.dark?'#fff':ink;
+ o+=`<rect x="${W*.06}" y="${ty-tsz*1.2}" width="${W*.88}" height="${lines.length*tsz*1.12+tsz*.7}" rx="8" fill="${s.dark?'#000':'#fff'}" opacity="${s.dark?.35:.5}"/>`;
+ o+=lines.map((l,i)=>`<text x="${W/2}" y="${ty+i*tsz*1.1-tsz*.25}" text-anchor="middle" font-family="${s.font[1]}" font-size="${tsz}" font-weight="800" fill="${fillT}">${esc(l)}</text>`).join('');
+ o+=`<text x="${W/2}" y="${H-H*.05}" text-anchor="middle" font-family="${s.font[2]}" letter-spacing="3" font-size="${Math.round(13*s.ascale*(W/300))}" font-weight="700" fill="${s.dark?'#fff':ink}">${esc((s.author||'').toUpperCase())}</text>`;
+ return o+'</svg>'}
+function wrap(t,n){const w=String(t).split(' '),o=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n&&c){o.push(c);c=x}else c=(c+' '+x).trim()});if(c)o.push(c);return o.length?o:['']}
+function mk(over){const f=FONTS[+$('#cfont').value];const base={id:uid(),title:$('#ctitle').value||'Untitled',author:$('#cauth').value||'Author',pal:PALS[palI][1].slice(),font:f,imgn:$('#cimg').value,img:$('#cimg').value,lay:$('#clay').value,tscale:1,ascale:1,dark:false,seed:uid()};const s=Object.assign(base,over||{});return s}
+let opts=[];
+function gen(){if(used()>=10)return openModal('<h3>Monthly covers used <span class="demo">DEMO</span></h3><p>You have used all 10 demo covers. In the real product you could upgrade — here, nothing is charged.</p><button class="btn p" data-close id="rst">Reset demo meter</button>')&&($('#rst').onclick=()=>{store.set('cover.used',0);mem()});
+ store.set('cover.used',used()+1);mem();round++;const imgs=['sunrise','coast','city','rays','abstract','typographic'],lays=['centered','bottom','top','frame'];
+ opts=[0,1,2,3,4,5].map(i=>mk(locked&&spec?{pal:spec.pal,font:spec.font,img:imgs[(i+round)%6],lay:lays[(i+round)%4],seed:uid()}:{pal:i===0?PALS[palI][1].slice():PALS[(palI+i*3)%8][1].slice(),font:i%2?FONTS[(+$('#cfont').value+i)%5]:FONTS[+$('#cfont').value],img:i===0?$('#cimg').value:imgs[(i+round)%6],lay:i===0?$('#clay').value:lays[(i+round)%4],seed:uid()}));
+ $('#copts').innerHTML=opts.map((o,i)=>`<div class="card" style="padding:8px;cursor:pointer;${sel===i?'border-color:var(--teal)':''}" data-i="${i}">${svg(o,300,450)}<div class="row sp" style="margin-top:6px"><span class="tiny">Option ${i+1} · ${o.img}</span><button class="btn s p" data-i="${i}">Pick</button></div></div>`).join('');$('#chint').textContent='Pick one to revise it (demo — drawn with SVG).'}
+$('#cgo').onclick=gen;
+$('#copts').onclick=e=>{const c=e.target.closest('[data-i]');if(!c)return;sel=+c.dataset.i;spec=JSON.parse(JSON.stringify(opts[sel]));vers=[{n:'Picked option '+(sel+1),spec:JSON.parse(JSON.stringify(spec))}];$('#studio').hidden=false;drawAll();$('#studio').scrollIntoView({behavior:'smooth'})};
+$('#cai').onclick=()=>{const g=GENDEF[$('#cgen').value];setPal(g.pal);$('#cfont').value=g.font;$('#cimg').value=g.img;$('#clay').value=g.lay;$('#cnote').textContent='AI chose a palette, fonts, imagery and layout for “'+$('#cgen').value+'” (mock reasoning).';gen()};
+$('#cgen').onchange=()=>{$('#cnote').textContent='Genre style set — click “Let AI choose” to auto-pick the rest.'};
+/* revisions */
+function applyEdit(txt){const t=txt.toLowerCase();let ch=[];
+ if(/bigger title|larger title|title bigger/.test(t)){spec.tscale=Math.min(1.5,spec.tscale+.2);ch.push('title bigger')}
+ if(/smaller title|title smaller/.test(t)){spec.tscale=Math.max(.6,spec.tscale-.2);ch.push('title smaller')}
+ if(/bigger author|larger author/.test(t)){spec.ascale=Math.min(1.8,spec.ascale+.3);ch.push('author bigger')}
+ if(/warm/.test(t)){spec.pal=spec.pal.map(c=>mix(c,'#ff9a3c',.2));ch.push('warmer')}
+ if(/cool/.test(t)){spec.pal=spec.pal.map(c=>mix(c,'#3a9bd9',.2));ch.push('cooler')}
+ if(/dark/.test(t)){spec.dark=true;spec.pal=spec.pal.map(c=>mix(c,'#0b1c1b',.45));ch.push('darker')}
+ if(/light|bright/.test(t)){spec.dark=false;spec.pal=spec.pal.map(c=>mix(c,'#ffffff',.25));ch.push('lighter')}
+ return ch}
+$('#capply').onclick=()=>{const ch=applyEdit($('#cedit').value);if(!ch.length)return toast('Try: bigger title, smaller title, warmer, cooler, darker, lighter, bigger author');vers.unshift({n:'Edit: '+ch.join(', '),spec:JSON.parse(JSON.stringify(spec))});$('#cedit').value='';drawAll()};
+$('#clock').onclick=()=>{locked=!locked;$('#clock').textContent=locked?'🔓 Unlock look':'🔒 Lock look';$('#cstate').textContent=locked?'Look locked — regenerate only changes imagery & layout.':'';};
+$('#cregen').onclick=()=>{const imgs=['sunrise','coast','city','rays','abstract','typographic'],lays=['centered','bottom','top','frame'];round++;spec.img=imgs[(imgs.indexOf(spec.img)+1)%6];spec.lay=lays[round%4];if(!locked){spec.pal=PALS[(PALS.findIndex(p=>p[1][1]===spec.pal[1])+1+8)%8][1].slice()}spec.seed=uid();vers.unshift({n:'Regenerated'+(locked?' (look locked)':''),spec:JSON.parse(JSON.stringify(spec))});drawAll()};
+let fm='Paperback full wrap';const FMS=['Paperback full wrap','Bookazine','Magazine masthead','Ebook','Social square','Social story'];
+$('#cfmt').innerHTML=FMS.map(f=>'<button class="chip" data-f="'+f+'">'+f+'</button>').join('');$('#cfmt').onclick=e=>{if(e.target.dataset.f){fm=e.target.dataset.f;drawAll()}};$('#cpages').oninput=drawAll;
+function drawAll(){if(!spec)return;$('#cmain').innerHTML=svg(spec,300,450);$$('#cfmt .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===fm));
+ $('#cver').innerHTML=vers.map((v,i)=>`<div class="row sp" style="border-top:1px solid var(--line);padding:5px 0"><span>v${vers.length-i} · ${esc(v.n)}</span><button class="btn s" data-v="${i}">Restore</button></div>`).join('');
+ const pg=+$('#cpages').value||300,sp=Math.max(14,Math.round(pg*.15)),p=$('#cprev');let h='',n='';
+ if(fm==='Paperback full wrap'){const W=300,H=450,T=W*2+sp;const fr=svg(spec,300,450).replace(/<svg[^>]*>/,'<svg x="'+(W+sp)+'" y="0" width="300" height="450" viewBox="0 0 300 450">');
+  const bl=wrap('A hopeful, sunlit story about ordinary people choosing kindness — and finding the light was with them all along. (Demo blurb — not real copy.)',34);
+  h=`<svg viewBox="0 0 ${T} 450" style="max-width:100%;width:760px;background:#fff;box-shadow:var(--shadow)" role="img" aria-label="Full wrap preview (demo)"><rect width="${W}" height="450" fill="${spec.pal[0]}"/><text x="24" y="60" font-family="${spec.font[1]}" font-size="20" font-weight="800" fill="#1d2b2a">${esc(spec.title)}</text>${bl.map((l,i)=>`<text x="24" y="${100+i*18}" font-size="12" fill="#1d2b2a" font-family="${spec.font[2]}">${esc(l)}</text>`).join('')}<rect x="190" y="340" width="86" height="70" fill="#fff" stroke="#999"/><text x="233" y="380" text-anchor="middle" font-size="10" fill="#777">BARCODE</text><text x="233" y="394" text-anchor="middle" font-size="8" fill="#999">(demo box)</text><rect x="${W}" width="${sp}" height="450" fill="${spec.pal[1]}"/><text transform="translate(${W+sp/2+4} 225) rotate(90)" text-anchor="middle" font-size="${Math.min(14,sp*.5)}" font-weight="800" fill="#fff" font-family="${spec.font[1]}">${esc(spec.title)} — ${esc(spec.author)}</text>${fr}</svg>`;n=`Spine ${sp}px ≈ ${(pg*.0025).toFixed(2)} in for ${pg} pages (demo formula: 0.0025 in/page). Back cover has a blurb and a barcode box.`}
+ if(fm==='Bookazine')h=`<div style="display:inline-block;width:280px;position:relative">${svg(spec,300,400)}<div style="position:absolute;left:12px;right:12px;bottom:70px;background:rgba(255,255,255,.8);padding:6px 8px;text-align:left;font:700 11px system-ui;border-radius:6px">Inside: 40 pages of photos<br>The roadside stop · Morning light</div></div>`;
+ if(fm==='Magazine masthead')h=`<div style="display:inline-block;width:280px;position:relative">${svg(Object.assign({},spec,{lay:'frame'}),300,400)}<div style="position:absolute;left:0;right:0;top:0;padding:8px 10px;background:${spec.pal[1]};color:#fff;font:900 34px ${spec.font[1]};text-align:center;letter-spacing:.04em">THE ISSUE</div><div style="position:absolute;left:12px;bottom:56px;color:#1d2b2a;background:rgba(255,255,255,.8);padding:6px 8px;text-align:left;font:700 11px system-ui;border-radius:6px">Cover lines: Do the thing in front of you<br>6 stories that changed a town</div></div>`;
+ if(fm==='Ebook')h='<div style="display:inline-block;width:220px">'+svg(spec,300,480)+'<div class="tiny">1:1.6 ebook ratio</div></div>';
+ if(fm==='Social square')h='<div style="display:inline-block;width:300px">'+svg(Object.assign({},spec,{lay:'bottom'}),400,400)+'<div class="tiny">1080×1080 style</div></div>';
+ if(fm==='Social story')h='<div style="display:inline-block;width:200px">'+svg(Object.assign({},spec,{lay:'top'}),270,480)+'<div class="tiny">9:16 story style</div></div>';
+ p.innerHTML=h;$('#cpnote').textContent=n}
+$('#cver').onclick=e=>{const i=e.target.dataset.v;if(i!=null){spec=JSON.parse(JSON.stringify(vers[i].spec));drawAll()}};
+})();
