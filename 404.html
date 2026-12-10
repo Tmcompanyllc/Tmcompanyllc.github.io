@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MusicFlink</title><meta name="robots" content="noindex">
+<script>
+/* GitHub Pages serves this file for any unknown path. Router for short links that have no
+   generated page yet:  /ptbs/ch07  /ptbs/ch07/  /PTBS/CH7  → /player/#/chapter/ptbs/ch07
+                        /owner → /owner/      /<lang-code>/<song id> e.g. /es/es13 → /player/#/track/es13 */
+(function(){
+  var p=location.pathname.replace(/\/+$/,'').toLowerCase(), m;
+  if(m=p.match(/^\/([a-z0-9-]+)\/(ch)?0*(\d{1,3})$/)) return location.replace('/player/#/chapter/'+m[1]+'/ch'+('0'+m[3]).slice(-2));
+  if(m=p.match(/^\/([a-z0-9-]+)\/(prologue|epilogue)$/)) return location.replace('/player/#/chapter/'+m[1]+'/'+m[2]);
+  if(p==='/owner') return location.replace('/owner/');
+  if(m=p.match(/^\/(en|es|pt)\/((en|es|pt)\d{2})$/)) return location.replace('/player/#/track/'+m[2]);
+  document.addEventListener('DOMContentLoaded',function(){document.getElementById('m').hidden=false});
+})();
+</script>
+<style>body{font:16px system-ui;background:#0b0b10;color:#eee;display:grid;place-items:center;height:100vh;margin:0;text-align:center}a{color:#f5c451}</style>
+</head><body><div id="m" hidden><h1>404</h1><p><a href="/player/">MusicFlink ▶</a> · <a href="/">Home</a></p></div></body></html>
