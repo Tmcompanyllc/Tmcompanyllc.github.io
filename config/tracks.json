@@ -1,0 +1,1437 @@
+{
+ "version": 2,
+ "artist": "Cesar Pinedo · Xclesiasteck",
+ "editions": [
+  {
+   "id": "english",
+   "ui": "en",
+   "iso3": "eng",
+   "prefix": "en",
+   "name": "English",
+   "album": "Prepare to Be Surprised — English",
+   "art": "/assets/art/english.svg",
+   "accent": "#f5c451",
+   "accent2": "#ff8a3d",
+   "tracks": [
+    {
+     "id": "en01",
+     "n": "01",
+     "title": "Big House, No Home",
+     "sub": "Track 01",
+     "dur": 298.8,
+     "instrumental": false,
+     "art": "/art/english/en01.svg",
+     "mp3": "/audio-mp3/english/en01.mp3",
+     "b64": {
+      "base": "/audio/english/en01.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en02",
+     "n": "02",
+     "title": "Built for the Generations",
+     "sub": "Track 02",
+     "dur": 372.76,
+     "instrumental": false,
+     "art": "/art/english/en02.svg",
+     "mp3": "/audio-mp3/english/en02.mp3",
+     "b64": {
+      "base": "/audio/english/en02.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en03",
+     "n": "03",
+     "title": "Dust Into Crown",
+     "sub": "Track 03",
+     "dur": 239.24,
+     "instrumental": false,
+     "art": "/art/english/en03.svg",
+     "mp3": "/audio-mp3/english/en03.mp3",
+     "b64": {
+      "base": "/audio/english/en03.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1Tb6HBk63oYkq4gwQSeREcIRVUAMcqEgu (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "en04",
+     "n": "04",
+     "title": "Dust on My Hands",
+     "sub": "Track 04",
+     "dur": 224.4,
+     "instrumental": false,
+     "art": "/art/english/en04.svg",
+     "mp3": "/audio-mp3/english/en04.mp3",
+     "b64": {
+      "base": "/audio/english/en04.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "/videos/en04-musicvideo.mp4",
+     "videoNote": ""
+    },
+    {
+     "id": "en05",
+     "n": "05",
+     "title": "Empire of Dust",
+     "sub": "Track 05",
+     "dur": 264.51,
+     "instrumental": false,
+     "art": "/art/english/en05.svg",
+     "mp3": "/audio-mp3/english/en05.mp3",
+     "b64": {
+      "base": "/audio/english/en05.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en06",
+     "n": "06",
+     "title": "Every Road But One",
+     "sub": "Track 06",
+     "dur": 259.0,
+     "instrumental": false,
+     "art": "/art/english/en06.svg",
+     "mp3": "/audio-mp3/english/en06.mp3",
+     "b64": {
+      "base": "/audio/english/en06.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en07",
+     "n": "07",
+     "title": "Face of God",
+     "sub": "Track 07",
+     "dur": 35.4,
+     "instrumental": false,
+     "art": "/art/english/en07.svg",
+     "mp3": "/audio-mp3/english/en07.mp3",
+     "b64": {
+      "base": "/audio/english/en07.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en08",
+     "n": "08",
+     "title": "Grace Is Enough",
+     "sub": "Track 08",
+     "dur": 287.8,
+     "instrumental": false,
+     "art": "/art/english/en08.svg",
+     "mp3": "/audio-mp3/english/en08.mp3",
+     "b64": {
+      "base": "/audio/english/en08.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en09",
+     "n": "09",
+     "title": "Hold That Thought, Jose",
+     "sub": "Track 09",
+     "dur": 127.0,
+     "instrumental": false,
+     "art": "/art/english/en09.svg",
+     "mp3": "/audio-mp3/english/en09.mp3",
+     "b64": {
+      "base": "/audio/english/en09.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en10",
+     "n": "10",
+     "title": "I AM",
+     "sub": "Track 10",
+     "dur": 408.64,
+     "instrumental": false,
+     "art": "/art/english/en10.svg",
+     "mp3": "/audio-mp3/english/en10.mp3",
+     "b64": {
+      "base": "/audio/english/en10.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en11",
+     "n": "11",
+     "title": "I Am the Dreamer",
+     "sub": "Track 11",
+     "dur": 367.24,
+     "instrumental": false,
+     "art": "/art/english/en11.svg",
+     "mp3": "/audio-mp3/english/en11.mp3",
+     "b64": {
+      "base": "/audio/english/en11.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en12",
+     "n": "12",
+     "title": "I Still Got My Feet",
+     "sub": "Track 12",
+     "dur": 352.76,
+     "instrumental": false,
+     "art": "/art/english/en12.svg",
+     "mp3": "/audio-mp3/english/en12.mp3",
+     "b64": {
+      "base": "/audio/english/en12.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en13",
+     "n": "13",
+     "title": "I'm Still Yours",
+     "sub": "Track 13",
+     "dur": 259.88,
+     "instrumental": false,
+     "art": "/art/english/en13.svg",
+     "mp3": "/audio-mp3/english/en13.mp3",
+     "b64": {
+      "base": "/audio/english/en13.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en14",
+     "n": "14",
+     "title": "Invest in Eternity Country",
+     "sub": "Track 14",
+     "dur": 164.44,
+     "instrumental": false,
+     "art": "/art/english/en14.svg",
+     "mp3": "/audio-mp3/english/en14.mp3",
+     "b64": {
+      "base": "/audio/english/en14.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en15",
+     "n": "15",
+     "title": "Let the Thunder Roll",
+     "sub": "Track 15",
+     "dur": 229.88,
+     "instrumental": false,
+     "art": "/art/english/en15.svg",
+     "mp3": "/audio-mp3/english/en15.mp3",
+     "b64": {
+      "base": "/audio/english/en15.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "/videos/en15-musicvideo.mp4",
+     "videoNote": ""
+    },
+    {
+     "id": "en16",
+     "n": "16",
+     "title": "Light on the Horizon",
+     "sub": "Track 16 · Instrumental",
+     "dur": 134.92,
+     "instrumental": true,
+     "art": "/art/english/en16.svg",
+     "mp3": "/audio-mp3/english/en16.mp3",
+     "b64": {
+      "base": "/audio/english/en16.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en17",
+     "n": "17",
+     "title": "Look Down",
+     "sub": "Track 17",
+     "dur": 198.0,
+     "instrumental": false,
+     "art": "/art/english/en17.svg",
+     "mp3": "/audio-mp3/english/en17.mp3",
+     "b64": {
+      "base": "/audio/english/en17.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en18",
+     "n": "18",
+     "title": "Lookin' in All the Wrong",
+     "sub": "Track 18",
+     "dur": 210.88,
+     "instrumental": false,
+     "art": "/art/english/en18.svg",
+     "mp3": "/audio-mp3/english/en18.mp3",
+     "b64": {
+      "base": "/audio/english/en18.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en19",
+     "n": "19",
+     "title": "Mismatched Socks",
+     "sub": "Track 19",
+     "dur": 263.08,
+     "instrumental": false,
+     "art": "/art/english/en19.svg",
+     "mp3": "/audio-mp3/english/en19.mp3",
+     "b64": {
+      "base": "/audio/english/en19.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en20",
+     "n": "20",
+     "title": "Paper Moon Diner",
+     "sub": "Track 20",
+     "dur": 238.72,
+     "instrumental": false,
+     "art": "/art/english/en20.svg",
+     "mp3": "/audio-mp3/english/en20.mp3",
+     "b64": {
+      "base": "/audio/english/en20.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en21",
+     "n": "21",
+     "title": "Pay It Forward",
+     "sub": "Track 21",
+     "dur": 221.92,
+     "instrumental": false,
+     "art": "/art/english/en21.svg",
+     "mp3": "/audio-mp3/english/en21.mp3",
+     "b64": {
+      "base": "/audio/english/en21.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en22",
+     "n": "22",
+     "title": "Prepare to Be Surprised",
+     "sub": "Track 22",
+     "dur": 241.28,
+     "instrumental": false,
+     "art": "/art/english/en22.svg",
+     "mp3": "/audio-mp3/english/en22.mp3",
+     "b64": {
+      "base": "/audio/english/en22.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1NKKANcp15EIWh_Q90sCaNHDpM8UDBcmg (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "en23",
+     "n": "23",
+     "title": "Pride Before the Fall",
+     "sub": "Track 23",
+     "dur": 246.6,
+     "instrumental": false,
+     "art": "/art/english/en23.svg",
+     "mp3": "/audio-mp3/english/en23.mp3",
+     "b64": {
+      "base": "/audio/english/en23.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 19M6FkyfPMBQ7GoNn0o7LxQteGWdWkTAd (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "en24",
+     "n": "24",
+     "title": "Sweep Me Out of Here",
+     "sub": "Track 24",
+     "dur": 358.96,
+     "instrumental": false,
+     "art": "/art/english/en24.svg",
+     "mp3": "/audio-mp3/english/en24.mp3",
+     "b64": {
+      "base": "/audio/english/en24.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en25",
+     "n": "25",
+     "title": "The Kingdom Was Inside You",
+     "sub": "Track 25",
+     "dur": 351.28,
+     "instrumental": false,
+     "art": "/art/english/en25.svg",
+     "mp3": "/audio-mp3/english/en25.mp3",
+     "b64": {
+      "base": "/audio/english/en25.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en26",
+     "n": "26",
+     "title": "The Lord Never Gives You What You Want, He'll Give You What You Need",
+     "sub": "Track 26",
+     "dur": 222.6,
+     "instrumental": false,
+     "art": "/art/english/en26.svg",
+     "mp3": "/audio-mp3/english/en26.mp3",
+     "b64": {
+      "base": "/audio/english/en26.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en27",
+     "n": "27",
+     "title": "The True King Within You",
+     "sub": "Track 27",
+     "dur": 303.72,
+     "instrumental": false,
+     "art": "/art/english/en27.svg",
+     "mp3": "/audio-mp3/english/en27.mp3",
+     "b64": {
+      "base": "/audio/english/en27.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en28",
+     "n": "28",
+     "title": "Walking on Grace",
+     "sub": "Track 28",
+     "dur": 297.96,
+     "instrumental": false,
+     "art": "/art/english/en28.svg",
+     "mp3": "/audio-mp3/english/en28.mp3",
+     "b64": {
+      "base": "/audio/english/en28.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "en29",
+     "n": "29",
+     "title": "What You Do With It",
+     "sub": "Track 29",
+     "dur": 192.4,
+     "instrumental": false,
+     "art": "/art/english/en29.svg",
+     "mp3": "/audio-mp3/english/en29.mp3",
+     "b64": {
+      "base": "/audio/english/en29.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    }
+   ]
+  },
+  {
+   "id": "spanish",
+   "ui": "es",
+   "iso3": "spa",
+   "prefix": "es",
+   "name": "Español",
+   "album": "Prepárate para Sorprenderte — Español",
+   "art": "/assets/art/spanish.svg",
+   "accent": "#ff4d6d",
+   "accent2": "#ff9f43",
+   "tracks": [
+    {
+     "id": "es01",
+     "n": "01",
+     "title": "Casa Grande, Sin Hogar",
+     "sub": "English: Big House, No Home",
+     "dur": 295.88,
+     "instrumental": false,
+     "art": "/art/spanish/es01.svg",
+     "mp3": "/audio-mp3/spanish/es01.mp3",
+     "b64": {
+      "base": "/audio/spanish/es01.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es02",
+     "n": "02",
+     "title": "Hecho para Generaciones",
+     "sub": "English: Built for the Generations",
+     "dur": 411.62,
+     "instrumental": false,
+     "art": "/art/spanish/es02.svg",
+     "mp3": "/audio-mp3/spanish/es02.mp3",
+     "b64": {
+      "base": "/audio/spanish/es02.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es03",
+     "n": "03",
+     "title": "Del Polvo a la Corona",
+     "sub": "English: Dust Into Crown",
+     "dur": 227.05,
+     "instrumental": false,
+     "art": "/art/spanish/es03.svg",
+     "mp3": "/audio-mp3/spanish/es03.mp3",
+     "b64": {
+      "base": "/audio/spanish/es03.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es04",
+     "n": "04",
+     "title": "Polvo en Mis Manos",
+     "sub": "English: Dust on My Hands",
+     "dur": 204.58,
+     "instrumental": false,
+     "art": "/art/spanish/es04.svg",
+     "mp3": "/audio-mp3/spanish/es04.mp3",
+     "b64": {
+      "base": "/audio/spanish/es04.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es05",
+     "n": "05",
+     "title": "Imperio de Polvo",
+     "sub": "English: Empire of Dust",
+     "dur": 284.72,
+     "instrumental": false,
+     "art": "/art/spanish/es05.svg",
+     "mp3": "/audio-mp3/spanish/es05.mp3",
+     "b64": {
+      "base": "/audio/spanish/es05.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es06",
+     "n": "06",
+     "title": "Todo Camino Menos Uno",
+     "sub": "English: Every Road But One",
+     "dur": 282.26,
+     "instrumental": false,
+     "art": "/art/spanish/es06.svg",
+     "mp3": "/audio-mp3/spanish/es06.mp3",
+     "b64": {
+      "base": "/audio/spanish/es06.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es07",
+     "n": "07",
+     "title": "El Rostro de Dios",
+     "sub": "English: Face of God",
+     "dur": 61.72,
+     "instrumental": false,
+     "art": "/art/spanish/es07.svg",
+     "mp3": "/audio-mp3/spanish/es07.mp3",
+     "b64": {
+      "base": "/audio/spanish/es07.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es08",
+     "n": "08",
+     "title": "La Gracia Basta",
+     "sub": "English: Grace Is Enough",
+     "dur": 288.26,
+     "instrumental": false,
+     "art": "/art/spanish/es08.svg",
+     "mp3": "/audio-mp3/spanish/es08.mp3",
+     "b64": {
+      "base": "/audio/spanish/es08.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es09",
+     "n": "09",
+     "title": "Guarda Ese Pensamiento, José",
+     "sub": "English: Hold That Thought, Jose",
+     "dur": 132.34,
+     "instrumental": false,
+     "art": "/art/spanish/es09.svg",
+     "mp3": "/audio-mp3/spanish/es09.mp3",
+     "b64": {
+      "base": "/audio/spanish/es09.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es10",
+     "n": "10",
+     "title": "YO SOY",
+     "sub": "English: I AM",
+     "dur": 329.34,
+     "instrumental": false,
+     "art": "/art/spanish/es10.svg",
+     "mp3": "/audio-mp3/spanish/es10.mp3",
+     "b64": {
+      "base": "/audio/spanish/es10.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es11",
+     "n": "11",
+     "title": "Yo Soy el Soñador",
+     "sub": "English: I Am the Dreamer",
+     "dur": 263.63,
+     "instrumental": false,
+     "art": "/art/spanish/es11.svg",
+     "mp3": "/audio-mp3/spanish/es11.mp3",
+     "b64": {
+      "base": "/audio/spanish/es11.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es12",
+     "n": "12",
+     "title": "Todavía Tengo Mis Pies",
+     "sub": "English: I Still Got My Feet",
+     "dur": 342.37,
+     "instrumental": false,
+     "art": "/art/spanish/es12.svg",
+     "mp3": "/audio-mp3/spanish/es12.mp3",
+     "b64": {
+      "base": "/audio/spanish/es12.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es13",
+     "n": "13",
+     "title": "Sigo Siendo Tuyo",
+     "sub": "English: I'm Still Yours",
+     "dur": 296.52,
+     "instrumental": false,
+     "art": "/art/spanish/es13.svg",
+     "mp3": "/audio-mp3/spanish/es13.mp3",
+     "b64": {
+      "base": "/audio/spanish/es13.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es14",
+     "n": "14",
+     "title": "Invierte en la Eternidad (Country)",
+     "sub": "English: Invest in Eternity Country",
+     "dur": 203.18,
+     "instrumental": false,
+     "art": "/art/spanish/es14.svg",
+     "mp3": "/audio-mp3/spanish/es14.mp3",
+     "b64": {
+      "base": "/audio/spanish/es14.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1e_WSTTMkrTyYPbvQZc0EkEXcHmCfYz1c (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "es15",
+     "n": "15",
+     "title": "Que Ruede el Trueno",
+     "sub": "English: Let the Thunder Roll",
+     "dur": 258.67,
+     "instrumental": false,
+     "art": "/art/spanish/es15.svg",
+     "mp3": "/audio-mp3/spanish/es15.mp3",
+     "b64": {
+      "base": "/audio/spanish/es15.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es16",
+     "n": "16",
+     "title": "Luz en el Horizonte",
+     "sub": "English: Light on the Horizon · Instrumental",
+     "dur": 134.92,
+     "instrumental": true,
+     "art": "/art/spanish/es16.svg",
+     "mp3": "/audio-mp3/spanish/es16.mp3",
+     "b64": {
+      "base": "/audio/spanish/es16.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es17",
+     "n": "17",
+     "title": "Mira Abajo",
+     "sub": "English: Look Down",
+     "dur": 229.04,
+     "instrumental": false,
+     "art": "/art/spanish/es17.svg",
+     "mp3": "/audio-mp3/spanish/es17.mp3",
+     "b64": {
+      "base": "/audio/spanish/es17.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es18",
+     "n": "18",
+     "title": "Buscando en Todos los Lugares Equivocados",
+     "sub": "English: Lookin' in All the Wrong",
+     "dur": 227.52,
+     "instrumental": false,
+     "art": "/art/spanish/es18.svg",
+     "mp3": "/audio-mp3/spanish/es18.mp3",
+     "b64": {
+      "base": "/audio/spanish/es18.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1SqpGm56HojCSK90Oe0pbw4-BmIhjxLqS (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "es19",
+     "n": "19",
+     "title": "Calcetines Desparejados",
+     "sub": "English: Mismatched Socks",
+     "dur": 258.36,
+     "instrumental": false,
+     "art": "/art/spanish/es19.svg",
+     "mp3": "/audio-mp3/spanish/es19.mp3",
+     "b64": {
+      "base": "/audio/spanish/es19.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es20",
+     "n": "20",
+     "title": "Restaurante Luna de Papel",
+     "sub": "English: Paper Moon Diner",
+     "dur": 245.46,
+     "instrumental": false,
+     "art": "/art/spanish/es20.svg",
+     "mp3": "/audio-mp3/spanish/es20.mp3",
+     "b64": {
+      "base": "/audio/spanish/es20.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1ekaL7ec_HXcbHhw3oVxQkDBApwucS9RA (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "es21",
+     "n": "21",
+     "title": "Pasa el Favor",
+     "sub": "English: Pay It Forward",
+     "dur": 231.14,
+     "instrumental": false,
+     "art": "/art/spanish/es21.svg",
+     "mp3": "/audio-mp3/spanish/es21.mp3",
+     "b64": {
+      "base": "/audio/spanish/es21.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es22",
+     "n": "22",
+     "title": "Prepárate para Sorprenderte",
+     "sub": "English: Prepare to Be Surprised",
+     "dur": 108.56,
+     "instrumental": false,
+     "art": "/art/spanish/es22.svg",
+     "mp3": "/audio-mp3/spanish/es22.mp3",
+     "b64": {
+      "base": "/audio/spanish/es22.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es23",
+     "n": "23",
+     "title": "El Orgullo Antes de la Caída",
+     "sub": "English: Pride Before the Fall",
+     "dur": 272.4,
+     "instrumental": false,
+     "art": "/art/spanish/es23.svg",
+     "mp3": "/audio-mp3/spanish/es23.mp3",
+     "b64": {
+      "base": "/audio/spanish/es23.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es24",
+     "n": "24",
+     "title": "Bárreme de Aquí",
+     "sub": "English: Sweep Me Out of Here",
+     "dur": 384.74,
+     "instrumental": false,
+     "art": "/art/spanish/es24.svg",
+     "mp3": "/audio-mp3/spanish/es24.mp3",
+     "b64": {
+      "base": "/audio/spanish/es24.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es25",
+     "n": "25",
+     "title": "El Reino Estaba Dentro de Ti",
+     "sub": "English: The Kingdom Was Inside You",
+     "dur": 328.84,
+     "instrumental": false,
+     "art": "/art/spanish/es25.svg",
+     "mp3": "/audio-mp3/spanish/es25.mp3",
+     "b64": {
+      "base": "/audio/spanish/es25.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es26",
+     "n": "26",
+     "title": "El Señor Nunca Te Da Lo Que Quieres, Te Da Lo Que Necesitas",
+     "sub": "English: The Lord Never Gives You What You Want, He'll Give You What You Need",
+     "dur": 220.17,
+     "instrumental": false,
+     "art": "/art/spanish/es26.svg",
+     "mp3": "/audio-mp3/spanish/es26.mp3",
+     "b64": {
+      "base": "/audio/spanish/es26.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1rmHrroG4UiZomTwfKlxcKrgWH_w100_T (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "es27",
+     "n": "27",
+     "title": "El Verdadero Rey Dentro de Ti",
+     "sub": "English: The True King Within You",
+     "dur": 292.61,
+     "instrumental": false,
+     "art": "/art/spanish/es27.svg",
+     "mp3": "/audio-mp3/spanish/es27.mp3",
+     "b64": {
+      "base": "/audio/spanish/es27.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1Y72XIBBK4Vi4hd5MliXWZpGFzFZwgybq (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "es28",
+     "n": "28",
+     "title": "Caminando en Gracia",
+     "sub": "English: Walking on Grace",
+     "dur": 333.69,
+     "instrumental": false,
+     "art": "/art/spanish/es28.svg",
+     "mp3": "/audio-mp3/spanish/es28.mp3",
+     "b64": {
+      "base": "/audio/spanish/es28.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "es29",
+     "n": "29",
+     "title": "Lo Que Haces Con Ello",
+     "sub": "English: What You Do With It",
+     "dur": 197.53,
+     "instrumental": false,
+     "art": "/art/spanish/es29.svg",
+     "mp3": "/audio-mp3/spanish/es29.mp3",
+     "b64": {
+      "base": "/audio/spanish/es29.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    }
+   ]
+  },
+  {
+   "id": "portuguese",
+   "ui": "pt",
+   "iso3": "por",
+   "prefix": "pt",
+   "name": "Português",
+   "album": "Prepare-se para se Surpreender — Português",
+   "art": "/assets/art/portuguese.svg",
+   "accent": "#2ee59d",
+   "accent2": "#14b8d4",
+   "tracks": [
+    {
+     "id": "pt01",
+     "n": "01",
+     "title": "Casa Grande, Sem Lar",
+     "sub": "English: Big House, No Home",
+     "dur": 290.82,
+     "instrumental": false,
+     "art": "/art/portuguese/pt01.svg",
+     "mp3": "/audio-mp3/portuguese/pt01.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt01.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt02",
+     "n": "02",
+     "title": "Feito para Gerações",
+     "sub": "English: Built for the Generations",
+     "dur": 243.56,
+     "instrumental": false,
+     "art": "/art/portuguese/pt02.svg",
+     "mp3": "/audio-mp3/portuguese/pt02.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt02.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1pWwNHuE_pDnM_THFbqIDBF01EVQel37h (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "pt03",
+     "n": "03",
+     "title": "Do Pó à Coroa",
+     "sub": "English: Dust Into Crown",
+     "dur": 196.79,
+     "instrumental": false,
+     "art": "/art/portuguese/pt03.svg",
+     "mp3": "/audio-mp3/portuguese/pt03.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt03.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt04",
+     "n": "04",
+     "title": "Pó nas Minhas Mãos",
+     "sub": "English: Dust on My Hands",
+     "dur": 214.02,
+     "instrumental": false,
+     "art": "/art/portuguese/pt04.svg",
+     "mp3": "/audio-mp3/portuguese/pt04.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt04.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt05",
+     "n": "05",
+     "title": "Império de Pó",
+     "sub": "English: Empire of Dust",
+     "dur": 292.57,
+     "instrumental": false,
+     "art": "/art/portuguese/pt05.svg",
+     "mp3": "/audio-mp3/portuguese/pt05.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt05.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt06",
+     "n": "06",
+     "title": "Todo Caminho Menos Um",
+     "sub": "English: Every Road But One",
+     "dur": 248.22,
+     "instrumental": false,
+     "art": "/art/portuguese/pt06.svg",
+     "mp3": "/audio-mp3/portuguese/pt06.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt06.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt07",
+     "n": "07",
+     "title": "O Rosto de Deus",
+     "sub": "English: Face of God",
+     "dur": 43.14,
+     "instrumental": false,
+     "art": "/art/portuguese/pt07.svg",
+     "mp3": "/audio-mp3/portuguese/pt07.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt07.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt08",
+     "n": "08",
+     "title": "A Graça Basta",
+     "sub": "English: Grace Is Enough",
+     "dur": 298.37,
+     "instrumental": false,
+     "art": "/art/portuguese/pt08.svg",
+     "mp3": "/audio-mp3/portuguese/pt08.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt08.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt09",
+     "n": "09",
+     "title": "Guarde Esse Pensamento, José",
+     "sub": "English: Hold That Thought, Jose",
+     "dur": 115.26,
+     "instrumental": false,
+     "art": "/art/portuguese/pt09.svg",
+     "mp3": "/audio-mp3/portuguese/pt09.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt09.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt10",
+     "n": "10",
+     "title": "EU SOU",
+     "sub": "English: I AM",
+     "dur": 321.68,
+     "instrumental": false,
+     "art": "/art/portuguese/pt10.svg",
+     "mp3": "/audio-mp3/portuguese/pt10.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt10.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt11",
+     "n": "11",
+     "title": "Eu Sou o Sonhador",
+     "sub": "English: I Am the Dreamer",
+     "dur": 236.88,
+     "instrumental": false,
+     "art": "/art/portuguese/pt11.svg",
+     "mp3": "/audio-mp3/portuguese/pt11.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt11.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt12",
+     "n": "12",
+     "title": "Ainda Tenho Meus Pés",
+     "sub": "English: I Still Got My Feet",
+     "dur": 340.94,
+     "instrumental": false,
+     "art": "/art/portuguese/pt12.svg",
+     "mp3": "/audio-mp3/portuguese/pt12.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt12.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt13",
+     "n": "13",
+     "title": "Continuo Sendo Seu",
+     "sub": "English: I'm Still Yours",
+     "dur": 312.8,
+     "instrumental": false,
+     "art": "/art/portuguese/pt13.svg",
+     "mp3": "/audio-mp3/portuguese/pt13.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt13.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt14",
+     "n": "14",
+     "title": "Invista na Eternidade (Country)",
+     "sub": "English: Invest in Eternity Country",
+     "dur": 212.59,
+     "instrumental": false,
+     "art": "/art/portuguese/pt14.svg",
+     "mp3": "/audio-mp3/portuguese/pt14.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt14.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt15",
+     "n": "15",
+     "title": "Que o Trovão Ressoe",
+     "sub": "English: Let the Thunder Roll",
+     "dur": 261.97,
+     "instrumental": false,
+     "art": "/art/portuguese/pt15.svg",
+     "mp3": "/audio-mp3/portuguese/pt15.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt15.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt16",
+     "n": "16",
+     "title": "Luz no Horizonte",
+     "sub": "English: Light on the Horizon · Instrumental",
+     "dur": 134.92,
+     "instrumental": true,
+     "art": "/art/portuguese/pt16.svg",
+     "mp3": "/audio-mp3/portuguese/pt16.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt16.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt17",
+     "n": "17",
+     "title": "Olhe pra Baixo",
+     "sub": "English: Look Down",
+     "dur": 227.03,
+     "instrumental": false,
+     "art": "/art/portuguese/pt17.svg",
+     "mp3": "/audio-mp3/portuguese/pt17.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt17.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt18",
+     "n": "18",
+     "title": "Procurando em Todos os Lugares Errados",
+     "sub": "English: Lookin' in All the Wrong",
+     "dur": 233.87,
+     "instrumental": false,
+     "art": "/art/portuguese/pt18.svg",
+     "mp3": "/audio-mp3/portuguese/pt18.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt18.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt19",
+     "n": "19",
+     "title": "Meias Descombinadas",
+     "sub": "English: Mismatched Socks",
+     "dur": 299.1,
+     "instrumental": false,
+     "art": "/art/portuguese/pt19.svg",
+     "mp3": "/audio-mp3/portuguese/pt19.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt19.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt20",
+     "n": "20",
+     "title": "Lanchonete Lua de Papel",
+     "sub": "English: Paper Moon Diner",
+     "dur": 223.55,
+     "instrumental": false,
+     "art": "/art/portuguese/pt20.svg",
+     "mp3": "/audio-mp3/portuguese/pt20.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt20.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt21",
+     "n": "21",
+     "title": "Passe Adiante",
+     "sub": "English: Pay It Forward",
+     "dur": 232.26,
+     "instrumental": false,
+     "art": "/art/portuguese/pt21.svg",
+     "mp3": "/audio-mp3/portuguese/pt21.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt21.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": "Drive file id 1LS8PvAzLB9eoIHcMuKZRZMu_vQtr2L99 (not directly playable; upload an MP4 from /owner)"
+    },
+    {
+     "id": "pt22",
+     "n": "22",
+     "title": "Prepare-se para se Surpreender",
+     "sub": "English: Prepare to Be Surprised",
+     "dur": 109.16,
+     "instrumental": false,
+     "art": "/art/portuguese/pt22.svg",
+     "mp3": "/audio-mp3/portuguese/pt22.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt22.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt23",
+     "n": "23",
+     "title": "O Orgulho Antes da Queda",
+     "sub": "English: Pride Before the Fall",
+     "dur": 252.54,
+     "instrumental": false,
+     "art": "/art/portuguese/pt23.svg",
+     "mp3": "/audio-mp3/portuguese/pt23.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt23.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt24",
+     "n": "24",
+     "title": "Varra-me Daqui",
+     "sub": "English: Sweep Me Out of Here",
+     "dur": 371.56,
+     "instrumental": false,
+     "art": "/art/portuguese/pt24.svg",
+     "mp3": "/audio-mp3/portuguese/pt24.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt24.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt25",
+     "n": "25",
+     "title": "O Reino Estava Dentro de Você",
+     "sub": "English: The Kingdom Was Inside You",
+     "dur": 342.25,
+     "instrumental": false,
+     "art": "/art/portuguese/pt25.svg",
+     "mp3": "/audio-mp3/portuguese/pt25.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt25.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt26",
+     "n": "26",
+     "title": "O Senhor Nunca Te Dá o Que Você Quer, Ele Te Dá o Que Você Precisa",
+     "sub": "English: The Lord Never Gives You What You Want, He'll Give You What You Need",
+     "dur": 227.2,
+     "instrumental": false,
+     "art": "/art/portuguese/pt26.svg",
+     "mp3": "/audio-mp3/portuguese/pt26.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt26.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt27",
+     "n": "27",
+     "title": "O Verdadeiro Rei Dentro de Você",
+     "sub": "English: The True King Within You",
+     "dur": 308.72,
+     "instrumental": false,
+     "art": "/art/portuguese/pt27.svg",
+     "mp3": "/audio-mp3/portuguese/pt27.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt27.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt28",
+     "n": "28",
+     "title": "Andando na Graça",
+     "sub": "English: Walking on Grace",
+     "dur": 302.1,
+     "instrumental": false,
+     "art": "/art/portuguese/pt28.svg",
+     "mp3": "/audio-mp3/portuguese/pt28.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt28.mp3.b64.",
+      "parts": 2
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    },
+    {
+     "id": "pt29",
+     "n": "29",
+     "title": "O Que Você Faz Com Isso",
+     "sub": "English: What You Do With It",
+     "dur": 197.47,
+     "instrumental": false,
+     "art": "/art/portuguese/pt29.svg",
+     "mp3": "/audio-mp3/portuguese/pt29.mp3",
+     "b64": {
+      "base": "/audio/portuguese/pt29.mp3.b64.",
+      "parts": 1
+     },
+     "videoUrl": "",
+     "videoNote": ""
+    }
+   ]
+  }
+ ]
+}

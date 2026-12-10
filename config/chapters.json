@@ -1,0 +1,207 @@
+{
+ "book": "ptbs",
+ "title": "Prepare to Be Surprised",
+ "note": "track = song number (01-29). The reader hears that song in their language edition (en/es/pt). null = not assigned yet. Edit in /owner or by hand; nothing is auto-assigned. Seeded with the pairings named in the PTBS story bible (ch06, ch10, ch19, ch35, epilogue).",
+ "chapters": [
+  {
+   "id": "prologue",
+   "label": "Prologue",
+   "track": null
+  },
+  {
+   "id": "ch01",
+   "label": "Chapter 1",
+   "track": null
+  },
+  {
+   "id": "ch02",
+   "label": "Chapter 2",
+   "track": null
+  },
+  {
+   "id": "ch03",
+   "label": "Chapter 3",
+   "track": null
+  },
+  {
+   "id": "ch04",
+   "label": "Chapter 4",
+   "track": null
+  },
+  {
+   "id": "ch05",
+   "label": "Chapter 5",
+   "track": null
+  },
+  {
+   "id": "ch06",
+   "label": "Chapter 6",
+   "track": "13"
+  },
+  {
+   "id": "ch07",
+   "label": "Chapter 7",
+   "track": null
+  },
+  {
+   "id": "ch08",
+   "label": "Chapter 8",
+   "track": null
+  },
+  {
+   "id": "ch09",
+   "label": "Chapter 9",
+   "track": null
+  },
+  {
+   "id": "ch10",
+   "label": "Chapter 10",
+   "track": "06"
+  },
+  {
+   "id": "ch11",
+   "label": "Chapter 11",
+   "track": null
+  },
+  {
+   "id": "ch12",
+   "label": "Chapter 12",
+   "track": null
+  },
+  {
+   "id": "ch13",
+   "label": "Chapter 13",
+   "track": null
+  },
+  {
+   "id": "ch14",
+   "label": "Chapter 14",
+   "track": null
+  },
+  {
+   "id": "ch15",
+   "label": "Chapter 15",
+   "track": null
+  },
+  {
+   "id": "ch16",
+   "label": "Chapter 16",
+   "track": null
+  },
+  {
+   "id": "ch17",
+   "label": "Chapter 17",
+   "track": null
+  },
+  {
+   "id": "ch18",
+   "label": "Chapter 18",
+   "track": null
+  },
+  {
+   "id": "ch19",
+   "label": "Chapter 19",
+   "track": "01"
+  },
+  {
+   "id": "ch20",
+   "label": "Chapter 20",
+   "track": null
+  },
+  {
+   "id": "ch21",
+   "label": "Chapter 21",
+   "track": null
+  },
+  {
+   "id": "ch22",
+   "label": "Chapter 22",
+   "track": null
+  },
+  {
+   "id": "ch23",
+   "label": "Chapter 23",
+   "track": null
+  },
+  {
+   "id": "ch24",
+   "label": "Chapter 24",
+   "track": null
+  },
+  {
+   "id": "ch25",
+   "label": "Chapter 25",
+   "track": null
+  },
+  {
+   "id": "ch26",
+   "label": "Chapter 26",
+   "track": null
+  },
+  {
+   "id": "ch27",
+   "label": "Chapter 27",
+   "track": null
+  },
+  {
+   "id": "ch28",
+   "label": "Chapter 28",
+   "track": null
+  },
+  {
+   "id": "ch29",
+   "label": "Chapter 29",
+   "track": null
+  },
+  {
+   "id": "ch30",
+   "label": "Chapter 30",
+   "track": null
+  },
+  {
+   "id": "ch31",
+   "label": "Chapter 31",
+   "track": null
+  },
+  {
+   "id": "ch32",
+   "label": "Chapter 32",
+   "track": null
+  },
+  {
+   "id": "ch33",
+   "label": "Chapter 33",
+   "track": null
+  },
+  {
+   "id": "ch34",
+   "label": "Chapter 34",
+   "track": null
+  },
+  {
+   "id": "ch35",
+   "label": "Chapter 35",
+   "track": "13"
+  },
+  {
+   "id": "ch36",
+   "label": "Chapter 36",
+   "track": null
+  },
+  {
+   "id": "ch37",
+   "label": "Chapter 37",
+   "track": null
+  },
+  {
+   "id": "ch38",
+   "label": "Chapter 38",
+   "track": null
+  },
+  {
+   "id": "epilogue",
+   "label": "Epilogue",
+   "track": "22"
+  }
+ ]
+}
