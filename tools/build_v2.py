@@ -3,11 +3,13 @@
 
   python3 tools/build_v2.py seed      # one-time: create config/tracks.json + data/lyrics from the
                                       # existing edition pages (english|spanish|portuguese/index.html)
-  python3 tools/build_v2.py pages     # (re)generate /ptbs/<chapter>/index.html redirect pages + 404.html
+  python3 tools/build_v2.py pages [--all]  # /ptbs/<chapter>/index.html redirect pages for the MAPPED
+                                      # chapters (--all: every chapter). Unmapped / new chapters
+                                      # still work through 404.html, so this is optional.
   python3 tools/build_v2.py qr [BASE] # SVG QR codes for every *mapped* chapter into /qr/
                                       # BASE defaults to https://tmcompanyllc.github.io ; use
                                       # https://musicflink.com once that domain points here.
-  python3 tools/build_v2.py thumbs    # small SVG thumbnails (art-thumbs/) for fast track lists
+  python3 tools/build_v2.py thumbs    # 200 px thumbnails → data/thumbs/<edition>.json (one request per edition)
 
 config/featured.json and config/chapters.json are edited by hand or from /owner — never by this script.
 """
@@ -27,7 +29,7 @@ def seed():
     meta = json.load(open(p('audio', 'meta.json')))
     vids = {v['id']: v for v in json.load(open(p('videos', 'videos.json')))['videos']}
     out = dict(version=2, artist='Cesar Pinedo · Xclesiasteck', editions=[])
-    os.makedirs(p('data', 'lyrics'), exist_ok=True)
+    lyrics = {}
     for e in EDS:
         h = open(p(e['id'], 'index.html')).read()
         cfg = json.loads(re.search(r'window\.XC_CFG=(\{.*?\});?\s*</script>', h, re.S).group(1))
@@ -42,30 +44,32 @@ def seed():
             ed['tracks'].append(dict(
                 id=tid, n=n, title=it['title'], sub=it.get('sub', ''), dur=m.get('dur'),
                 instrumental=tid in cfg.get('instrumental', []),
-                art=it.get('art'), thumb='/art-thumbs/%s/%s.svg' % (e['id'], tid),
+                art=it.get('art'),
                 mp3='/audio-mp3/%s/%s.mp3' % (e['id'], tid),
                 b64=dict(base='/audio/%s/%s.mp3.b64.' % (e['id'], tid), parts=parts) if parts else None,
                 videoUrl=REPO_VIDEOS.get(tid, ''),
                 videoNote=('Drive file id %s (not directly playable; upload an MP4 from /owner)' % v['driveId']) if v.get('driveId') and tid not in REPO_VIDEOS else ''))
             if it.get('lyrics'): lyr[tid] = it['lyrics']
-        json.dump(lyr, open(p('data', 'lyrics', e['id'] + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+        lyrics[e['id']] = lyr
         out['editions'].append(ed)
+    os.makedirs(p('data'), exist_ok=True)
+    json.dump(lyrics, open(p('data', 'lyrics.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     os.makedirs(p('config'), exist_ok=True)
     json.dump(out, open(p('config', 'tracks.json'), 'w'), ensure_ascii=False, indent=1)
     print('config/tracks.json:', sum(len(e['tracks']) for e in out['editions']), 'tracks')
 
 def thumbs():
     from PIL import Image
+    os.makedirs(p('data', 'thumbs'), exist_ok=True)
     for e in EDS:
-        os.makedirs(p('art-thumbs', e['id']), exist_ok=True)
+        out = {}
         for f in sorted(os.listdir(p('art', e['id']))):
             m = re.search(r'data:image/jpeg;base64,([A-Za-z0-9+/=]+)', open(p('art', e['id'], f)).read())
             if not m: continue
             im = Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert('RGB'); im.thumbnail((200, 200))
             b = io.BytesIO(); im.save(b, 'JPEG', quality=72, optimize=True, progressive=True)
-            open(p('art-thumbs', e['id'], f), 'w').write(
-                '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200" viewBox="0 0 200 200">'
-                '<image width="200" height="200" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/jpeg;base64,%s"/></svg>' % base64.b64encode(b.getvalue()).decode())
+            out[f[:-4]] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
+        json.dump(out, open(p('data', 'thumbs', e['id'] + '.json'), 'w'), separators=(',', ':'))
     print('thumbs ok')
 
 REDIRECT = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -84,6 +88,7 @@ def pages():
     C = json.load(open(p('config', 'chapters.json')))
     book = C['book']
     for c in C['chapters']:
+        if not c.get('track') and '--all' not in sys.argv: continue
         d = p(book, c['id']); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(REDIRECT.format(book=book, ch=c['id'], label=c['label']))
     print('pages:', len(C['chapters']))
@@ -98,11 +103,10 @@ def qr(base='https://tmcompanyllc.github.io'):
         url = '%s/%s/%s' % (base.rstrip('/'), C['book'], c['id'])
         segno.make(url, error='m', micro=False).save(p('qr', '%s-%s.svg' % (C['book'], c['id'])), border=4, scale=10, dark='#000000', light='#ffffff')
         made.append(dict(chapter=c['id'], url=url, file='/qr/%s-%s.svg' % (C['book'], c['id'])))
-    json.dump(dict(base=base, codes=made), open(p('qr', 'index.json'), 'w'), indent=1)
     print('qr:', [m['chapter'] for m in made])
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     {'seed': seed, 'pages': pages, 'thumbs': thumbs}.get(cmd, lambda: None)()
-    if cmd == 'qr': qr(*sys.argv[2:3])
+    if cmd == 'qr': qr(*[a for a in sys.argv[2:3] if not a.startswith('-')])
     if cmd not in ('seed', 'pages', 'thumbs', 'qr'): print(__doc__)
