@@ -17,7 +17,7 @@ LANGS={'english':'en','spanish':'es','portuguese':'pt'}
 CHUNK=4500000
 META=os.path.join(ROOT,'audio','meta.json')
 INSTRUMENTAL={16}
-ARTIST='Cesar Pinedo · XclesiastecK'
+ARTIST='H K XclesiastecK'
 ED={
  'english':dict(album='Prepare to Be Surprised — English',edition='English Edition',name='My English Playlist',title='English Dashboard',accent='#f5c451',accent2='#ff8a3d',hue=40,html='en',nav='English'),
  'spanish':dict(album='Prepárate para Sorprenderte — Español',edition='Edición en Español',name='Mi Lista en Español',title='Spanish Dashboard',accent='#ff4d6d',accent2='#ff9f43',hue=350,html='es',nav='Español'),
@@ -87,7 +87,7 @@ def edition_svg(lang):
 <text x="80" y="812" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="70" fill="#fff" fill-opacity=".9">{words[1]}</text>
 <text x="80" y="900" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="92" fill="url(#t)">{words[2]}</text>
 <text x="920" y="160" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="26" letter-spacing="6" fill="#fff" fill-opacity=".7">{e['edition'].upper()}</text>
-<text x="920" y="950" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="24" letter-spacing="4" fill="#fff" fill-opacity=".6">CESAR PINEDO</text></svg>'''
+<text x="920" y="950" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="24" letter-spacing="4" fill="#fff" fill-opacity=".6">H K XclesiastecK</text></svg>'''
 def nav(cur):
     h='<div class="nav full"><a class="btn" href="/">🏠 Hub</a>'
     for l in LANGS: h+='<a class="btn%s" href="/%s/">%s</a>'%(' cur' if l==cur else '',l,ED[l]['nav'])
