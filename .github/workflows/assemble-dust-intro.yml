@@ -1,0 +1,35 @@
+# One-shot: rebuilds the binary Dust Into Crown intro video + poster from the base64
+# text parts in videos/_upload/ (the GitHub text API cannot carry binary), moves the
+# staged homepage files into place, removes the temporary upload folder, and commits.
+name: Assemble Dust Into Crown intro
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'videos/_upload/**'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and place files
+        run: |
+          set -euo pipefail
+          test -f videos/_upload/dust-into-crown-intro.mp4.b64.0
+          cat videos/_upload/dust-into-crown-intro.mp4.b64.* | tr -d '\n\r ' | base64 -d > videos/dust-into-crown-intro.mp4
+          tr -d '\n\r ' < videos/_upload/dust-into-crown-poster.jpg.b64 | base64 -d > videos/dust-into-crown-poster.jpg
+          echo "52969258caec87f03469315388bb56928203efb8331fddcb25388ba6b8173301  videos/dust-into-crown-intro.mp4" | sha256sum -c -
+          echo "9375abef57011cf54589bdbb9015b78cd6a4f86cae4acc76d18fb19ba29e2d18  videos/dust-into-crown-poster.jpg" | sha256sum -c -
+          cp videos/_upload/staged/index.html index.html
+          cp videos/_upload/staged/hub_template.html hub_template.html
+          rm -rf videos/_upload
+          ls -l videos/dust-into-crown-intro.mp4 videos/dust-into-crown-poster.jpg
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html hub_template.html videos
+          git commit -m "Homepage: replace 8-second LTX sample with full Dust Into Crown music video intro (H K XclesiastecK)"
+          git push origin HEAD:main
