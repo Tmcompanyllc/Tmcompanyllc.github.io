@@ -9,4 +9,149 @@
 <div class="nav"><a class="btn cur" href="/">🏠 Hub</a><a class="btn" href="/english/">English</a><a class="btn" href="/spanish/">Español</a><a class="btn" href="/portuguese/">Português</a></div>
 <div class="hh"><div class="eyebrow">H K XclesiastecK</div><h1>Prepare to Be Surprised</h1><p>Three editions. One message. Pick a language and press play — works on phones, laptops and in the car.</p></div>
 <div class="cards">__CARDS__</div>
+
+
+<!-- H K XclesiastecK · AI Creative News -->
+<section id="hk-ai-news" class="hk-news" aria-label="H K XclesiastecK AI Creative News">
+<style>
+#hk-ai-news{margin:26px auto;max-width:1120px;background:#0B1628;color:#F8FAFC;border:1px solid rgba(20,184,166,.35);border-radius:22px;padding:22px 20px 24px;box-shadow:0 16px 40px rgba(4,10,22,.45);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box}
+#hk-ai-news *{box-sizing:border-box}
+.hk-news-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hk-news-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#14B8A6;margin-bottom:4px}
+.hk-news-title{margin:0;font-size:clamp(22px,3.2vw,30px);line-height:1.15;color:#F8FAFC;letter-spacing:-.01em}
+.hk-news-sub{margin:5px 0 0;font-size:13.5px;color:#94A3B8}
+.hk-news-langs{display:inline-flex;gap:4px;background:#07101E;border:1px solid rgba(234,179,8,.32);border-radius:999px;padding:4px}
+.hk-news-lang{border:0;background:transparent;color:#CBD5E1;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.hk-news-lang:hover{color:#F8FAFC}
+.hk-news-lang.on{background:#EAB308;color:#0B1628}
+.hk-news-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.hk-news-cat{border:1px solid rgba(20,184,166,.35);background:rgba(20,184,166,.08);color:#CBD5E1;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .15s}
+.hk-news-cat:hover{border-color:#14B8A6;color:#F8FAFC}
+.hk-news-cat.on{background:#14B8A6;border-color:#14B8A6;color:#0B1628;font-weight:700}
+.hk-news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.hk-news-card{background:linear-gradient(180deg,#10203A 0%,#0D1A30 100%);border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.hk-news-card:hover{transform:translateY(-2px);border-color:rgba(234,179,8,.55);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.hk-news-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:#94A3B8}
+.hk-news-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:rgba(20,184,166,.16);border:1px solid rgba(20,184,166,.45);color:#5EEAD4;font-weight:700;font-size:11px;letter-spacing:.03em}
+.hk-news-src{color:#EAB308;font-weight:600}
+.hk-news-card h3{margin:0;font-size:15.5px;line-height:1.35;color:#F8FAFC}
+.hk-news-card h3 a{color:inherit;text-decoration:none}
+.hk-news-card h3 a:hover{color:#EAB308}
+.hk-news-card p{margin:0;font-size:13.5px;line-height:1.5;color:#CBD5E1;flex:1}
+.hk-news-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,.14);font-size:12px}
+.hk-news-date{color:#94A3B8}
+.hk-news-link{color:#EAB308;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.hk-news-link:hover{color:#FDE047;text-decoration:underline}
+.hk-news-status{font-size:13px;color:#94A3B8;padding:12px 2px}
+.hk-news-updated{margin-top:14px;font-size:11.5px;color:#64748B;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+  <div class="hk-news-head">
+    <div>
+      <div class="hk-news-eyebrow">H K XclesiastecK · Daily Briefing</div>
+      <h2 class="hk-news-title" id="hkNewsTitle">AI Creative News</h2>
+      <p class="hk-news-sub" id="hkNewsSub">Curated daily at 7:00 AM ET — AI music, video, film, animation, storytelling &amp; game worlds.</p>
+    </div>
+    <div class="hk-news-langs" role="tablist" aria-label="AI News language">
+      <button type="button" class="hk-news-lang on" data-hk-lang="en" aria-selected="true">EN</button>
+      <button type="button" class="hk-news-lang" data-hk-lang="es" aria-selected="false">ES</button>
+      <button type="button" class="hk-news-lang" data-hk-lang="pt" aria-selected="false">PT</button>
+    </div>
+  </div>
+  <div class="hk-news-cats" id="hkNewsCats" role="group" aria-label="Filter AI news by category"></div>
+  <div class="hk-news-grid" id="hkNewsGrid"><div class="hk-news-status">Loading H K XclesiastecK AI Creative News…</div></div>
+  <div class="hk-news-updated"><span id="hkNewsUpdated"></span><span>H K XclesiastecK · Self-curated daily feed</span></div>
+<script>
+(function(){
+  var URLS = ["./data/ai-news.json"];
+  var CATS = ["All","Music","Video","Film & Drama","Animation","Storytelling","Game Worlds"];
+  var UI = {
+    en: { title: "AI Creative News", sub: "Curated daily at 7:00 AM ET — AI music, video, film, animation, storytelling & game worlds.", read: "Read source ↗", all: "All", empty: "No stories in this category yet.", err: "AI Creative News is temporarily offline. Check back soon.", updated: "Updated" },
+    es: { title: "Noticias de IA Creativa", sub: "Curado cada día a las 7:00 AM ET — música, video, cine, animación, narrativa y mundos de juegos con IA.", read: "Leer fuente ↗", all: "Todo", empty: "Aún no hay historias en esta categoría.", err: "Las noticias de IA están temporalmente sin conexión.", updated: "Actualizado" },
+    pt: { title: "Notícias de IA Criativa", sub: "Curadoria diária às 7:00 AM ET — música, vídeo, cinema, animação, narrativa e mundos de jogos com IA.", read: "Ler fonte ↗", all: "Todos", empty: "Ainda não há notícias nesta categoria.", err: "As notícias de IA estão temporariamente offline.", updated: "Atualizado" }
+  };
+  var state = { lang: "en", cat: "All", items: [], updatedAt: "" };
+  var root = document.getElementById("hk-ai-news");
+  if (!root) return;
+  var grid = document.getElementById("hkNewsGrid");
+  var catsEl = document.getElementById("hkNewsCats");
+  var titleEl = document.getElementById("hkNewsTitle");
+  var subEl = document.getElementById("hkNewsSub");
+  var updEl = document.getElementById("hkNewsUpdated");
+
+  function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];}); }
+  function fmtDate(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso.slice(0,10);
+    return d.toLocaleDateString(state.lang==="es"?"es-US":state.lang==="pt"?"pt-BR":"en-US",{month:"short",day:"numeric",year:"numeric"});
+  }
+  function renderCats(){
+    var ui = UI[state.lang] || UI.en;
+    catsEl.innerHTML = CATS.map(function(c){
+      var label = c === "All" ? ui.all : c;
+      var cls = "hk-news-cat" + (state.cat === c ? " on" : "");
+      return '<button type="button" class="' + cls + '" data-hk-cat="' + esc(c) + '">' + esc(label) + '</button>';
+    }).join("");
+  }
+  function render(){
+    var ui = UI[state.lang] || UI.en;
+    titleEl.textContent = ui.title;
+    subEl.textContent = ui.sub;
+    renderCats();
+    var list = state.cat === "All" ? state.items : state.items.filter(function(it){ return it.category === state.cat; });
+    if(!list.length){
+      grid.innerHTML = '<div class="hk-news-status">' + esc(ui.empty) + '</div>';
+    } else {
+      grid.innerHTML = list.map(function(it){
+        var sum = (it.summary && (it.summary[state.lang] || it.summary.en)) || "";
+        return '<article class="hk-news-card">' +
+          '<div class="hk-news-meta"><span class="hk-news-badge">' + esc(it.category || "Creative AI") + '</span><span class="hk-news-src">' + esc(it.source || "") + '</span></div>' +
+          '<h3><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a></h3>' +
+          '<p>' + esc(sum) + '</p>' +
+          '<div class="hk-news-foot"><span class="hk-news-date">' + esc(fmtDate(it.published_at)) + '</span><a class="hk-news-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(ui.read) + '</a></div>' +
+        '</article>';
+      }).join("");
+    }
+    if(state.updatedAt){
+      updEl.textContent = ui.updated + ": " + fmtDate(state.updatedAt);
+    }
+  }
+  root.addEventListener("click", function(ev){
+    var lb = ev.target.closest("[data-hk-lang]");
+    if(lb){
+      state.lang = lb.getAttribute("data-hk-lang") || "en";
+      root.querySelectorAll("[data-hk-lang]").forEach(function(b){
+        var on = b === lb;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      render();
+      return;
+    }
+    var cb = ev.target.closest("[data-hk-cat]");
+    if(cb){
+      state.cat = cb.getAttribute("data-hk-cat") || "All";
+      render();
+    }
+  });
+  function load(i){
+    if(i >= URLS.length){
+      grid.innerHTML = '<div class="hk-news-status">' + esc((UI[state.lang]||UI.en).err) + '</div>';
+      return;
+    }
+    fetch(URLS[i], { cache: "no-cache" })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(d){
+        state.items = Array.isArray(d.items) ? d.items : [];
+        state.updatedAt = d.updated_at || "";
+        render();
+      })
+      .catch(function(){ load(i + 1); });
+  }
+  load(0);
+})();
+</script>
+</section>
+<!-- /H K XclesiastecK · AI Creative News -->
+
 </div></body></html>
