@@ -14,7 +14,10 @@ var tt;function toast(m){var e=$('toast');e.textContent=m;e.style.display='block
 var V=$('vid'),VP=$('vp');
 var cur=null,mode=null,audioMode=false,seq=0,LINES=[],CH=[],off=0,lastLine=-2,trackEls=[],blobs=[];
 function hasAudio(t){return !!(t&&t.a)}
-function hasVideo(t){return !!(t&&t.v)}
+function hasVideo(t){return !!(t&&t.v&&(t.v.src||t.v.b||t.v.driveId))}
+function driveIdOf(t){return t&&t.v&&t.v.driveId}
+function hideDrive(){var f=document.getElementById('driveEmbed');if(f){f.hidden=true;var i=f.querySelector('iframe');if(i)i.removeAttribute('src')}}
+function showDrive(t){var stage=$('stage');var f=document.getElementById('driveEmbed');if(!f){f=document.createElement('div');f.id='driveEmbed';f.className='drive-embed';f.innerHTML='<iframe allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Music video"></iframe><div class="drive-bar"><a class="btn" target="_blank" rel="noopener"></a><a class="btn" target="_blank" rel="noopener"></a></div>';stage.appendChild(f)}var id=driveIdOf(t);f.hidden=false;var iframe=f.querySelector('iframe');iframe.src='https://drive.google.com/file/d/'+id+'/preview';iframe.title=t.title;var links=f.querySelectorAll('a');links[0].href='https://drive.google.com/file/d/'+id+'/view';links[0].textContent='Open in Drive';links[1].href='/videos/#'+encodeURIComponent(t.id);links[1].textContent='Video Hub';}
 // ---------- self-hosted media (plain URL or base64 text parts -> Blob) ----------
 var CACHE={};
 function b64ToU8(b){b=String(b).replace(/\s+/g,'');var bin=atob(b),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return arr}
@@ -89,9 +92,14 @@ function setNow(t){$('ntitle').textContent=t.title;$('nsub').textContent=t.sub||
  var au=AUDIO+'?song='+encodeURIComponent(t.id)+'&mode=listen';$('popen').href=au;$('toaudio').href=au;
  $('ptitle').textContent=t.title;$('partt').src=t.art;$('paudio').style.display=hasAudio(t)?'':'none';$('pmsg').textContent=hasAudio(t)?L.pendingSub:L.exporting;
  history.replaceState(null,'',location.pathname+'?song='+encodeURIComponent(t.id)+'&mode=watch')}
-function stopMedia(){try{V.pause()}catch(e){}V.removeAttribute('src');try{V.load()}catch(e){}clearTracks();mode=null}
+function stopMedia(){try{V.pause()}catch(e){}V.removeAttribute('src');try{V.load()}catch(e){}clearTracks();mode=null;hideDrive()}
 function load(t,autoplay,forceAudio){if(!t)return;cur=t;var my=++seq;setNow(t);render();mediaMeta(t);stopMedia();
  var want=hasVideo(t)?'v':((forceAudio||audioMode)&&hasAudio(t)?'a':null);
+ if(want==='v'&&driveIdOf(t)&&!(t.v&&t.v.src)&&!forceAudio){
+  $('badge').hidden=true;$('pending').hidden=true;
+  buildModel(t,0);renderLyrics(t);renderChips(0);
+  $('loading').hidden=true;mode='v';showDrive(t);return
+ }
  $('badge').hidden=true;$('pending').hidden=!!want;
  buildModel(t,0);renderLyrics(t);renderChips(0);
  if(!want){return}

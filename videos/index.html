@@ -432,7 +432,7 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
     const tag = soon ? "div" : "article";
     const playAttr = soon ? "" : ' data-act="play" data-id="' + escapeHtml(v.id) + '" tabindex="0" role="button" aria-label="Play ' + escapeHtml(v.title) + '"';
     const note = (v.note ? '<span class="badge soon">' + escapeHtml(v.note) + "</span>" : (soon ? '<span class="badge soon">Coming soon</span>' : "")) +
-      (!soon && !mediaSrc(v) ? '<span class="badge soon" title="This file is private in Google Drive and cannot stream for the public yet">Private \u00B7 Drive</span>' : "");
+      ""
     return "<" + tag + ' class="' + cls + '"' + playAttr + ">" +
       posterHTML(v, !!(opts && opts.list)) +
       '<div class="card-body"><h3>' + escapeHtml(v.title) + "</h3>" +
@@ -502,10 +502,7 @@ footer{margin:40px 0 10px;color:var(--muted);font-size:.85rem;text-align:center}
       hv.addEventListener("error", () => { clearHeroOverlays(); toast("This video file could not be loaded"); });
       if (shouldPlay) playHeroVideo();
     } else if (v.driveId) {
-      frame.innerHTML = '<div class="priv"><h3>Private in Google Drive \u2014 not public yet</h3>' +
-        '<p>This video is stored in a Google Drive file that is not shared publicly, so visitors who are not signed in as the owner only see a Google sign-in screen. It can play on this page once the file is shared with \u201CAnyone with the link\u201D or a copy is uploaded to the site.</p>' +
-        '<div class="pbtns"><a href="' + escapeHtml(driveView(v.driveId)) + '" target="_blank" rel="noopener">Open in Drive</a>' +
-        '<button type="button" data-act="embed" data-id="' + escapeHtml(v.id) + '">Owner: preview here</button></div></div>';
+      frame.innerHTML = '<iframe src="' + escapeHtml(drivePreview(v.driveId)) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="' + escapeHtml(v.title) + '"></iframe>';
     } else {
       frame.innerHTML = '<p class="fallback">No playable source is available for this video yet.</p>';
     }
