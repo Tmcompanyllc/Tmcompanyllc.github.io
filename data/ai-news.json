@@ -1,6 +1,6 @@
 {
   "brand": "H K XclesiastecK",
-  "updated_at": "2026-12-24T16:38:00Z",
+  "updated_at": "2026-12-25T18:00:04Z",
   "feeds_checked": 6,
   "feeds_succeeded": [
     "OpenAI News",
@@ -11,6 +11,19 @@
     "HN AI Launches"
   ],
   "items": [
+    {
+      "id": "95c68ee57018",
+      "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-24T22:32:42Z",
+      "category": "Game Worlds",
+      "summary": {
+        "en": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+        "es": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+        "pt": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital."
+      }
+    },
     {
       "id": "719335037052",
       "title": "Show HN: Token Gobbler, the arcade game where you're an AI",
@@ -29,7 +42,7 @@
       "title": "Animating worlds",
       "url": "https://openai.com/index/animating-worlds",
       "source": "OpenAI News",
-      "published_at": "2026-12-23T18:00:00Z",
+      "published_at": "2026-12-23T00:00:00Z",
       "category": "Animation",
       "summary": {
         "en": "OpenAI previews how artists can generate and refine fully editable AI animations—giving storytellers frame-level creative control instead of locked black-box renders.",
@@ -42,7 +55,7 @@
       "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
       "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills",
       "source": "TechCrunch AI",
-      "published_at": "2026-12-21T20:00:00Z",
+      "published_at": "2026-12-21T19:30:00Z",
       "category": "Animation",
       "summary": {
         "en": "Anthropic upgraded Sonnet and Opus with stronger 3D creation capabilities at the same pricing—opening faster 3D scene and asset workflows for indie video and game studios.",
@@ -51,24 +64,11 @@
       }
     },
     {
-      "id": "f63c4d8b71c5",
-      "title": "The next generation of game development",
-      "url": "https://openai.com/index/next-generation-game-development",
-      "source": "OpenAI News",
-      "published_at": "2026-12-21T18:00:00Z",
-      "category": "Film & Drama",
-      "summary": {
-        "en": "OpenAI used GPT-Ada to build two playable games in two weeks—including adapting the CRITTERZ film universe with filmmakers—showing how cinema and interactive worlds are merging.",
-        "es": "OpenAI usó GPT-Ada para crear dos juegos jugables en dos semanas, adaptando el universo cinematográfico CRITTERZ junto a cineastas y uniendo el cine con los mundos interactivos.",
-        "pt": "A OpenAI usou o GPT-Ada para criar dois jogos em duas semanas, adaptando o universo do filme CRITTERZ com cineastas — mostrando a fusão entre cinema e mundos interativos."
-      }
-    },
-    {
       "id": "4c66e0b85ebe",
       "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
       "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model",
       "source": "TechCrunch AI",
-      "published_at": "2026-12-21T17:30:00Z",
+      "published_at": "2026-12-21T18:05:35Z",
       "category": "Game Worlds",
       "summary": {
         "en": "OpenAI is recruiting early partners to test its unreleased GPT-Ada model—the same engine behind its rapid 3D game-world and creative studio prototypes.",
@@ -81,7 +81,7 @@
       "title": "Introducing OpenAI Voyager",
       "url": "https://openai.com/index/voyager",
       "source": "OpenAI News",
-      "published_at": "2026-12-21T16:00:00Z",
+      "published_at": "2026-12-21T14:00:00Z",
       "category": "Game Worlds",
       "summary": {
         "en": "OpenAI Voyager launches a partner program granting early access to frontier capabilities—signaling major leaps ahead for ambitious media, world-building, and production teams.",
@@ -90,16 +90,42 @@
       }
     },
     {
+      "id": "f63c4d8b71c5",
+      "title": "The next generation of game development",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "source": "OpenAI News",
+      "published_at": "2026-12-21T05:44:00Z",
+      "category": "Film & Drama",
+      "summary": {
+        "en": "OpenAI used GPT-Ada to build two playable games in two weeks—including adapting the CRITTERZ film universe with filmmakers—showing how cinema and interactive worlds are merging.",
+        "es": "OpenAI usó GPT-Ada para crear dos juegos jugables en dos semanas, adaptando el universo cinematográfico CRITTERZ junto a cineastas y uniendo el cine con los mundos interactivos.",
+        "pt": "A OpenAI usou o GPT-Ada para criar dois jogos em duas semanas, adaptando o universo do filme CRITTERZ com cineastas — mostrando a fusão entre cinema e mundos interativos."
+      }
+    },
+    {
       "id": "3aeade938fba",
       "title": "Introducing GPT-Live-1.2 with full-duplex video",
       "url": "https://openai.com/index/introducing-gpt-live-1-2",
       "source": "OpenAI News",
-      "published_at": "2026-12-18T18:00:00Z",
+      "published_at": "2026-12-18T08:00:00Z",
       "category": "Video",
       "summary": {
         "en": "GPT-Live-1.2 adds real-time full-duplex video to ChatGPT and the API—letting creators show live camera feeds, storyboards, or edits while getting instant spoken direction.",
         "es": "GPT-Live-1.2 trae video full-duplex en tiempo real a ChatGPT y la API, permitiendo mostrar tomas, storyboards o ediciones en vivo con dirección hablada al instante.",
         "pt": "O GPT-Live-1.2 traz vídeo full-duplex em tempo real ao ChatGPT e à API, permitindo mostrar câmeras, storyboards ou edições ao vivo com direção falada na hora."
+      }
+    },
+    {
+      "id": "ae32fbd774cb",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
+      "source": "Google DeepMind",
+      "published_at": "2026-12-15T18:01:30Z",
+      "category": "Music",
+      "summary": {
+        "en": "Lyria 4: Evolving music generation into co-production — new creative AI update from Google DeepMind worth watching for music, video, and story builders.",
+        "es": "Lyria 4: Evolving music generation into co-production — new creative AI update from Google DeepMind worth watching for music, video, and story builders.",
+        "pt": "Lyria 4: Evolving music generation into co-production — new creative AI update from Google DeepMind worth watching for music, video, and story builders."
       }
     },
     {
@@ -120,7 +146,7 @@
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
       "url": "https://huggingface.co/blog/diffusersjs",
       "source": "Hugging Face",
-      "published_at": "2026-12-15T15:00:00Z",
+      "published_at": "2026-12-15T00:00:00Z",
       "category": "Video",
       "summary": {
         "en": "Hugging Face's Diffusers.js runs local image, video, and music generation right inside the browser—zero server bills and full privacy for independent creative workflows.",
@@ -133,7 +159,7 @@
       "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
       "url": "https://huggingface.co/blog/phonon-small",
       "source": "Hugging Face",
-      "published_at": "2026-12-15T12:00:00Z",
+      "published_at": "2026-12-15T00:00:00Z",
       "category": "Music",
       "summary": {
         "en": "Three open-source TTS models under 22 MB bring fast, lightweight voice narration and character audio to phones and web players—ideal for podcasts, radio DJs, and storybooks.",
@@ -146,12 +172,25 @@
       "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
       "url": "https://openai.com/index/norad-tracks-santa-2026",
       "source": "OpenAI News",
-      "published_at": "2026-12-14T16:00:00Z",
+      "published_at": "2026-12-14T20:00:00Z",
       "category": "Storytelling",
       "summary": {
         "en": "OpenAI's Holiday Workshop with NORAD lets families co-write personalized classic holiday stories and visual creations—a blueprint for interactive family-safe storytelling.",
         "es": "El Taller Navideño de OpenAI y NORAD permite a las familias coescribir cuentos personalizados y diseños visuales: un modelo inspirador para narrativas interactivas familiares.",
         "pt": "O Holiday Workshop da OpenAI com o NORAD permite que famílias coescrevam histórias personalizadas e criações visuais — um ótimo modelo de narrativa interativa para famílias."
+      }
+    },
+    {
+      "id": "9c6dcac455d4",
+      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "source": "OpenAI News",
+      "published_at": "2026-12-14T00:00:00Z",
+      "category": "Storytelling",
+      "summary": {
+        "en": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+        "es": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+        "pt": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production."
       }
     },
     {
